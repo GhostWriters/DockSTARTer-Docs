@@ -21,8 +21,8 @@ SABNZBD__IMAGE_SOURCE='hotio'
 | Value | Image |
 | --- | --- |
 | blank or `default` | the template's default image |
-| `lsio` | linuxserver's image |
-| `hotio` | hotio's image, which has a built-in WireGuard VPN |
+| `lsio` | linuxserver's image, which supports [docker mods](linuxserver.md) |
+| `hotio` | hotio's image, which has a [built-in WireGuard VPN](hotio.md) |
 | `thomst08` | Requestrr only: its developer's own image, in place of `lsio` |
 
 The value isn't case sensitive. Blank follows the template, so if the default
@@ -82,19 +82,11 @@ The warning changes nothing; your files stay as they are.
 Some settings in `.env.app.<appname>` only apply to one image. They're grouped
 under a comment naming the image, and the other image ignores them.
 
-## Using hotio's VPN
+## What Each Image Offers
 
-hotio's images can send an app's traffic through WireGuard. Put your WireGuard
-config at `wireguard/wg0.conf` in the app's config folder
-(`${DOCKER_VOLUME_CONFIG}/<appname>`, `~/.config/appdata/<appname>` by
-default), then in
-`.env.app.<appname>` set `VPN_ENABLED='true'` and `VPN_LAN_NETWORK` to your LAN
-(e.g. `192.168.1.0/24`) so the web UI stays reachable. See the app's page and
-[hotio's VPN docs](https://hotio.dev/) for the other `VPN_*` settings,
-including providers with automatic port forwarding.
-
-hotio's VPN is WireGuard only. For OpenVPN, or to share one VPN between several
-apps, use [Gluetun](../apps/gluetun.md).
+- [hotio's images](hotio.md) can send the app's traffic through a built-in
+  WireGuard VPN.
+- [linuxserver's images](linuxserver.md) can add features with docker mods.
 
 ## For Template Authors
 

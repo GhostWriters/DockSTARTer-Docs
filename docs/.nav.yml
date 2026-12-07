@@ -4,6 +4,7 @@ nav:
   - docker.md
   - legacy.md
   - Basics: basics
+  - Images: images
   - Advanced: advanced
   - apps
   - Overrides: overrides
