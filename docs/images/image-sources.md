@@ -23,7 +23,7 @@ SABNZBD__IMAGE_SOURCE='hotio'
 | blank or `default` | the template's default image |
 | `lsio` | linuxserver's image, which supports [docker mods](linuxserver.md) |
 | `hotio` | hotio's image, which has a [built-in WireGuard VPN](hotio.md) |
-| `thomst08` | Requestrr only: its developer's own image, in place of `lsio` |
+| `official` | the app developer's own image (Requestrr only, in place of `lsio`) |
 
 The value isn't case sensitive. Blank follows the template, so if the default
 image ever changes, the app moves with it; set `lsio` to stay on linuxserver's

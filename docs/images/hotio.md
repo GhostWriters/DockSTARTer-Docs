@@ -16,10 +16,12 @@ when its `<APPNAME>__IMAGE_SOURCE` is `hotio` (see
 
     ```bash
     VPN_ENABLED='true'
-    VPN_LAN_NETWORK='192.168.1.0/24'
     ```
 
-    `VPN_LAN_NETWORK` is your LAN, so you can still reach the app's web UI. Never
+    `VPN_LAN_NETWORK` lists the LAN subnets that can still reach the app's web
+    UI. It defaults to `GLOBAL_LAN_NETWORK` in `.env`, which DockSTARTer fills in
+    with your LAN, so check that's right, e.g. `192.168.1.0/24`. Set
+    `VPN_LAN_NETWORK` itself only if this app needs a different list, and never
     put a Docker network in it.
 
 4. Run `ds -c` to recreate the app.
