@@ -51,5 +51,5 @@ setting, and each app's page on hotio.dev lists them too.
 ## WireGuard Only
 
 hotio's VPN doesn't support OpenVPN. For OpenVPN, or to share one VPN between
-several apps, use [Gluetun](../apps/gluetun.md) and the apps' `NETWORK_MODE`
-setting instead.
+several apps, use [Gluetun](../apps/gluetun.md) and the apps'
+`<APPNAME>__NETWORK_MODE` setting instead.
