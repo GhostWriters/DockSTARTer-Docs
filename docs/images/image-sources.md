@@ -5,9 +5,15 @@ Some apps can run more than one image, for example
 Each of these apps has an `<APPNAME>__IMAGE_SOURCE` variable in `.env` that
 picks which one runs.
 
-Apps with a choice of image: Bazarr, Jackett, Jellyfin, Lidarr, NZBGet,
-NZBHydra2, Plex, Prowlarr, qBittorrent, Radarr, Requestrr, SABnzbd, Seerr,
-Sonarr and Tautulli. Each app's page lists its images and anything specific to them.
+Apps with a choice of image: [Bazarr](../apps/bazarr.md),
+[Jackett](../apps/jackett.md), [Jellyfin](../apps/jellyfin.md),
+[Lidarr](../apps/lidarr.md), [NZBGet](../apps/nzbget.md),
+[NZBHydra2](../apps/nzbhydra2.md), [Plex](../apps/plex.md),
+[Prowlarr](../apps/prowlarr.md), [qBittorrent](../apps/qbittorrent.md),
+[Radarr](../apps/radarr.md), [Requestrr](../apps/requestrr.md),
+[SABnzbd](../apps/sabnzbd.md), [Seerr](../apps/seerr.md),
+[Sonarr](../apps/sonarr.md) and [Tautulli](../apps/tautulli.md).
+Each app's page lists its images and anything specific to them.
 
 ## Choosing an Image
 
@@ -23,7 +29,7 @@ SABNZBD__IMAGE_SOURCE='hotio'
 | blank or `default` | the template's default image |
 | `lsio` | linuxserver's image, which supports [docker mods](linuxserver.md) |
 | `hotio` | hotio's image, which has a [built-in WireGuard VPN](hotio.md) |
-| `official` | the app developer's own image: Jellyfin, NZBGet, Plex, qBittorrent, Requestrr (in place of `lsio`), Seerr and Tautulli |
+| `official` | the app developer's own image: [Jellyfin](../apps/jellyfin.md), [NZBGet](../apps/nzbget.md), [Plex](../apps/plex.md), [qBittorrent](../apps/qbittorrent.md), [Requestrr](../apps/requestrr.md) (in place of `lsio`), [Seerr](../apps/seerr.md) and [Tautulli](../apps/tautulli.md) |
 
 The value isn't case sensitive. Blank follows the template, so if the default
 image ever changes, the app moves with it; set `lsio` to stay on linuxserver's
