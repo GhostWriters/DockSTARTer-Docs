@@ -1,9 +1,10 @@
 # hotio's Images
 
 [hotio's images](https://hotio.dev/) have a built-in WireGuard VPN that can send
-all of an app's traffic through your VPN provider. An app runs hotio's image
-when its `<APPNAME>__IMAGE_SOURCE` is `hotio` (see
-[Image Sources](image-sources.md)). Each app's page says whether it has one.
+all of an app's traffic through your VPN provider. Some apps, such as Seerr,
+run hotio's image by default; others run it when their `<APPNAME>__IMAGE_SOURCE`
+is `hotio` (see [Image Sources](image-sources.md)). Each app's page shows the
+images it can run.
 
 ## Using the VPN
 
@@ -26,8 +27,8 @@ when its `<APPNAME>__IMAGE_SOURCE` is `hotio` (see
 
 4. Run `ds -c` to recreate the app.
 
-The settings for hotio's image are grouped together in `.env.app.<appname>`, each
-with a comment saying what it does. The ones you're most likely to change:
+The settings for hotio's image are in `.env.app.<appname>`. The ones you're
+most likely to change:
 
 | Setting | What it does |
 | --- | --- |
