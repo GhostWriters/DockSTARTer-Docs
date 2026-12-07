@@ -9,9 +9,9 @@ when its `<APPNAME>__IMAGE_SOURCE` is `hotio` (see
 
 1. Get a WireGuard config file from your VPN provider.
 2. Save it as `wireguard/wg0.conf` in the app's config folder,
-   `${DOCKER_VOLUME_CONFIG}/<appname>` (`~/.config/appdata/<appname>` by
-   default). For an instance, the folder has the instance name in it, e.g.
-   `sabnzbd__4k`.
+    `${DOCKER_VOLUME_CONFIG}/<appname>` (`~/.config/appdata/<appname>` by
+    default). For an instance, the folder has the instance name in it, e.g.
+    `sabnzbd__4k`.
 3. In `.env.app.<appname>`, set:
 
     ```bash
