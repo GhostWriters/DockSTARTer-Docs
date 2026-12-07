@@ -4,8 +4,15 @@
 
 VPN use is only available where we have found a easily configured container that runs as its own self contained unit.
 
-- Gluetun
-- PrivoxyVPN
+- [Gluetun](../apps/gluetun.md): a VPN client other apps share by setting their
+  `NETWORK_MODE` to it. It supports OpenVPN and WireGuard, and has an HTTP proxy
+  and Shadowsocks for apps that can use a proxy instead.
+- [hotio's images](../images/hotio.md): some apps can run hotio's image, which
+  has a built-in WireGuard VPN for that app.
+
+The binhex VPN apps (DelugeVPN, qBittorrentVPN, SABnzbdVPN, PrivoxyVPN and
+rTorrentVPN) are deprecated: binhex has archived the images, and they will be
+removed from the registry on 2027-03-01.
 
 ## VPN tun driver
 
