@@ -85,7 +85,9 @@ under a comment naming the image, and the other image ignores them.
 ## Using hotio's VPN
 
 hotio's images can send an app's traffic through WireGuard. Put your WireGuard
-config at `~/.config/appdata/<appname>/wireguard/wg0.conf`, then in
+config at `wireguard/wg0.conf` in the app's config folder
+(`${DOCKER_VOLUME_CONFIG}/<appname>`, `~/.config/appdata/<appname>` by
+default), then in
 `.env.app.<appname>` set `VPN_ENABLED='true'` and `VPN_LAN_NETWORK` to your LAN
 (e.g. `192.168.1.0/24`) so the web UI stays reachable. See the app's page and
 [hotio's VPN docs](https://hotio.dev/) for the other `VPN_*` settings,
