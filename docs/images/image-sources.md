@@ -6,8 +6,8 @@ Each of these apps has an `<APPNAME>__IMAGE_SOURCE` variable in `.env` that
 picks which one runs.
 
 Apps with a choice of image: Bazarr, Jackett, Jellyfin, Lidarr, NZBGet,
-NZBHydra2, Plex, Prowlarr, qBittorrent, Radarr, Requestrr, SABnzbd, Sonarr and
-Tautulli. Each app's page lists its images and anything specific to them.
+NZBHydra2, Plex, Prowlarr, qBittorrent, Radarr, Requestrr, SABnzbd, Seerr,
+Sonarr and Tautulli. Each app's page lists its images and anything specific to them.
 
 ## Choosing an Image
 
@@ -23,7 +23,7 @@ SABNZBD__IMAGE_SOURCE='hotio'
 | blank or `default` | the template's default image |
 | `lsio` | linuxserver's image, which supports [docker mods](linuxserver.md) |
 | `hotio` | hotio's image, which has a [built-in WireGuard VPN](hotio.md) |
-| `official` | the app developer's own image (Requestrr only, in place of `lsio`) |
+| `official` | the app developer's own image: Jellyfin, NZBGet, Plex, qBittorrent, Requestrr (in place of `lsio`), Seerr and Tautulli |
 
 The value isn't case sensitive. Blank follows the template, so if the default
 image ever changes, the app moves with it; set `lsio` to stay on linuxserver's
