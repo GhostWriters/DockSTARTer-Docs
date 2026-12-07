@@ -37,9 +37,9 @@ with a comment saying what it does. The ones you're most likely to change:
 | `VPN_HEALTHCHECK_ENABLED` | `'true'` stops the container when the VPN stops working |
 
 With `VPN_PROVIDER='pia'`, the image creates the WireGuard config itself from
-the `VPN_PIA_*` settings, so there's no file to add. hotio's page for each app
-covers every setting, e.g.
-[SABnzbd's](https://hotio.dev/containers/sabnzbd/).
+the `VPN_PIA_*` settings, so there's no file to add. hotio's
+[WireGuard docs](https://hotio.dev/containers/base/#wireguard) cover every
+setting, and each app's page on hotio.dev lists them too.
 
 !!! warning
     Leave `VPN_LAN_LEAK_ENABLED` off. It lets traffic to your LAN bypass the

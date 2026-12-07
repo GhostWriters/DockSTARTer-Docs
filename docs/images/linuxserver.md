@@ -7,16 +7,18 @@ Each app's page shows the image it runs.
 
 ## Docker Mods
 
-[Docker mods](https://mods.linuxserver.io/) add features to a linuxserver image
-when the container starts, such as extra packages, themes or scripts, without
-building your own image. Each mod's page says which images it works with;
+Docker mods add features to a linuxserver image when the container starts, such
+as extra packages, themes or scripts, without building your own image.
+linuxserver's [docker mods docs](https://docs.linuxserver.io/general/container-customization/#docker-mods)
+explain how they work, and [mods.linuxserver.io](https://mods.linuxserver.io/)
+lists the available mods. Each mod's page says which images it works with;
 `universal` mods work with all of them.
 
 To add mods, set `DOCKER_MODS` in `.env.app.<appname>`, separating several with
 `|`:
 
 ```bash
-DOCKER_MODS='linuxserver/mods:universal-package-install|linuxserver/mods:universal-cron'
+DOCKER_MODS='lscr.io/linuxserver/mods:universal-package-install|lscr.io/linuxserver/mods:universal-cron'
 ```
 
 If the app's `.env.app.<appname>` doesn't have `DOCKER_MODS` yet, add the line
