@@ -108,3 +108,12 @@ ds -p
 ```
 
 This cleans up the DS install, `p` stands for prune in this case. This recovers space from old images if they were somehow left over.
+
+### Create or Copy App Templates
+
+```bash
+ds2 --app-template-new <appname>
+ds2 --app-template-extract <appname>
+```
+
+These start a new app template of your own, or copy a built-in one so you can change it. See [User Templates](../advanced/user-templates.md).
