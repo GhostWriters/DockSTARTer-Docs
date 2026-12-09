@@ -148,6 +148,20 @@ ds
 
 To run DockSTARTer, use the command above. You should now see the main menu from the screenshots. Select `Configuration` and then `Full Setup`, and you will be guided through selecting apps and starting containers.
 
+### Install Dependencies
+
+```bash
+ds -i
+```
+
+This does the following:
+
+- Updates your system and installs the packages DockSTARTer needs, using your system's package manager (such as `apt`, `dnf`, `pacman`, `yum`, `zypper`, `apk` or `brew`)
+- Installs [docker](https://github.com/docker/docker-install) if it's missing, by downloading the official docker-install script
+- Adds you to the `docker` group and enables the Docker service
+
+When it finishes, it reminds you to reboot, which is required after the first run.
+
 See our [documentation](https://dockstarter.com/introduction/) for more detailed information.
 
 ## Support

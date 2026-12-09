@@ -25,7 +25,7 @@ If the app's `.env.app.<appname>` doesn't have `DOCKER_MODS` yet, add the line
 yourself: every setting in that file reaches the app's container. Many mods take
 settings of their own, which go in the same file; the mod's page lists them.
 
-Then run `ds -c` to recreate the app. The mods download when the container starts,
+Then run `ds2 -c` to recreate the app. The mods download when the container starts,
 so it needs internet access then.
 
 Blank `DOCKER_MODS` installs none. The setting does nothing with other images,

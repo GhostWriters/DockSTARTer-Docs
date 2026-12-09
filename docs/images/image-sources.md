@@ -39,7 +39,7 @@ name in it, e.g. `SABNZBD__4K__IMAGE_SOURCE`.
 Then run the compose generator to recreate the app with the new image:
 
 ```bash
-ds -c
+ds2 -c
 ```
 
 A name the app has no image for stops the generator with an error naming the

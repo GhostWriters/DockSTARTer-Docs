@@ -25,7 +25,7 @@ images it can run.
     `VPN_LAN_NETWORK` itself only if this app needs a different list, and never
     put a Docker network in it.
 
-4. Run `ds -c` to recreate the app.
+4. Run `ds2 -c` to recreate the app.
 
 The settings for hotio's image are in `.env.app.<appname>`. The ones you're
 most likely to change:
