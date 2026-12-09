@@ -20,11 +20,11 @@ DOCKER_VOLUME_CONFIG=~/.config/appdata
 Then run the following commands:
 
 ```bash
-ds -u
-ds -c down
+ds2 -u
+ds2 -c down
 # Move your current config folder to the new location, ex:
 sudo mv ~/.dockstarter/config ~/.config/appdata
-ds -c
+ds2 -c
 ```
 
 That's it! Your containers should fire right back up as if nothing has changed. If you have any issues feel free to ask for help in `#ds-support`
@@ -39,9 +39,9 @@ In short, Watchtower keeps your containers up to date.
 
 ## Watchtower FAQ
 
-### When I run `ds -c` and it recreates some of the containers, is that because they have had updates from last run
+### When I run `ds2 -c` and it recreates some of the containers, is that because they have had updates from last run
 
-With Watchtower your containers will be updated to the latest images automatically. However, docker-compose has no idea what's updated, docker-compose keeps track of things independently from Watchtower. Additionally, Watchtower doesn't update docker-compose's method of tracking, therefore, compose might "recreate" containers that are already up to date. This is not a big deal it's basically just a container restart, and you were planning on running `ds -c` expecting some kind of updates anyway.
+With Watchtower your containers will be updated to the latest images automatically. However, docker-compose has no idea what's updated, docker-compose keeps track of things independently from Watchtower. Additionally, Watchtower doesn't update docker-compose's method of tracking, therefore, compose might "recreate" containers that are already up to date. This is not a big deal it's basically just a container restart, and you were planning on running `ds2 -c` expecting some kind of updates anyway.
 
 ## General troubleshooting help
 

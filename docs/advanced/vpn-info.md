@@ -63,4 +63,4 @@ else
 fi
 ```
 
-If you make changes to your `.env` file you will need to run `ds -c`. If you stop the OpenVPN service, thereby stopping Docker, DockSTARTER might fail. Start your OpenVPN service and run `ds -c` again if it didn't work.
+If you make changes to your `.env` file you will need to run `ds2 -c`. If you stop the OpenVPN service, thereby stopping Docker, DockSTARTER might fail. Start your OpenVPN service and run `ds2 -c` again if it didn't work.
