@@ -1,14 +1,16 @@
 [project]
-site_name = "DockSTARTer"
+site_name = "DockSTARTer2"
 site_url = "https://dockstarter.com"
 site_author = "GhostWriters"
-site_description = "DockSTARTer helps you get started with home server apps running in Docker."
+site_description = "DockSTARTer2 helps you get started with home server apps running in Docker."
 
 repo_name = "GhostWriters/DockSTARTer-Docs"
 repo_url = "https://github.com/GhostWriters/DockSTARTer-Docs"
 edit_uri = "edit/main/docs/"
 
 copyright = "Copyright &copy; 2023 GhostWriters"
+
+extra_css = ["stylesheets/extra.css"]
 
 extra_javascript = [
 	"https://unpkg.com/tablesort@5.3.0/dist/tablesort.min.js",
@@ -56,7 +58,7 @@ name = "material"
 custom_dir = "theme"
 language = "en"
 favicon = "assets/favicon.ico"
-logo = "assets/icon.png"
+logo = "assets/ds2-logo.png"
 features = [
 	"content.action.edit",
 	"content.code.copy",
