@@ -84,8 +84,13 @@ jobs:
 
       - name: Install DockSTARTer
         if: contains(steps.set.outputs.tapes, 'legacy')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        # At the latest release's tag, so the status bar shows its version.
         run: |
+          tag="$(gh release view --repo GhostWriters/DockSTARTer --json tagName --jq .tagName)"
           git clone https://github.com/GhostWriters/DockSTARTer "${HOME}/.dockstarter"
+          git -C "${HOME}/.dockstarter" checkout -q "${tag}"
           bash "${HOME}/.dockstarter/main.sh" -y -i
 
       - name: Set up DockSTARTer
@@ -106,3 +111,13 @@ jobs:
           name: screenshots
           path: ${{ runner.temp }}/screenshots
           if-no-files-found: warn
+
+      - name: Upload the logs
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: logs
+          path: |
+            ~/.config/dockstarter/*.log
+            ~/.config/dockstarter2/*.log
+          if-no-files-found: ignore

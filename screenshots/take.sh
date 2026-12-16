@@ -60,7 +60,9 @@ fi
 for name in "${tapes[@]}"; do
 	echo "Taking ${name}"
 	run=".run-${name}.tape"
-	sed -e "s/TZ_DOWN/${TZ_DOWN}/" -e "s/DOZZLE_DOWN/${DOZZLE_DOWN}/" -e "s#OUT_DIR#${OUT_DIR}#" "${name}.tape" > "${run}"
+	# A move of 0 is dropped: ntrecord needs a count of at least 1.
+	sed -e "s/TZ_DOWN/${TZ_DOWN}/" -e "s/DOZZLE_DOWN/${DOZZLE_DOWN}/" -e "s#OUT_DIR#${OUT_DIR}#" \
+		-e '/^Down@[^ ]* 0$/d' "${name}.tape" > "${run}"
 	"${NTRECORD}" "${run}" || {
 		rm -f "${run}"
 		exit 1
