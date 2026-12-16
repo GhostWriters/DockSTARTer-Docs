@@ -19,6 +19,8 @@ permissions:
 env:
   NTRECORD_VERSION: 0.4.0
   NTRECORD_SHA256: 6eddea2de39636d725a9c0c25f39aaf32e26e2712a84582fe17afd9260bd5dd7
+  OXIPNG_VERSION: 10.2.1
+  OXIPNG_SHA256: 4c3e7440c3ebf94b0d5a67d3add25b9a40897c7f14678ecdb5db3c7b77ff816f
   TZ_VALUE: America/Chicago
 
 jobs:
@@ -57,8 +59,10 @@ jobs:
 
       - name: Install oxipng
         run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y -qq oxipng
+          file="oxipng_${OXIPNG_VERSION}-1_amd64.deb"
+          curl -fsSLo "${RUNNER_TEMP}/${file}" "https://github.com/oxipng/oxipng/releases/download/v${OXIPNG_VERSION}/${file}"
+          echo "${OXIPNG_SHA256}  ${RUNNER_TEMP}/${file}" | sha256sum -c -
+          sudo dpkg -i "${RUNNER_TEMP}/${file}"
 
       - name: Install DockSTARTer2
         if: contains(steps.set.outputs.tapes, 'ds2')
