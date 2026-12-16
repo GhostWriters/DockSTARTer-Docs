@@ -102,7 +102,8 @@ jobs:
       - name: Take the screenshots
         env:
           OUT_DIR: ${{ runner.temp }}/screenshots
-        run: bash screenshots/take.sh ${{ steps.set.outputs.tapes }}
+        # Without CI: DS1's menus cancel themselves when CI is true.
+        run: env -u CI bash screenshots/take.sh ${{ steps.set.outputs.tapes }}
 
       - name: Upload the screenshots
         if: always()
