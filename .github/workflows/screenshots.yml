@@ -85,7 +85,7 @@ jobs:
       - name: Install DockSTARTer
         if: contains(steps.set.outputs.tapes, 'legacy')
         run: |
-          git clone --depth 1 https://github.com/GhostWriters/DockSTARTer "${HOME}/.dockstarter"
+          git clone https://github.com/GhostWriters/DockSTARTer "${HOME}/.dockstarter"
           bash "${HOME}/.dockstarter/main.sh" -y -i
 
       - name: Set up DockSTARTer
