@@ -6,5 +6,5 @@ Enter
 Wait+Screen /Main Menu/
 Sleep 1s
 Show
-Screenshot ../docs/assets/legacy_menu_main.png
+Screenshot OUT_DIR/legacy_menu_main.png
 Sleep 200ms

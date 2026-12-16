@@ -6,5 +6,5 @@ Enter
 Wait+Screen /Select Applications/
 Sleep 1s
 Show
-Screenshot ../docs/assets/menu_app_select.png
+Screenshot OUT_DIR/menu_app_select.png
 Sleep 200ms

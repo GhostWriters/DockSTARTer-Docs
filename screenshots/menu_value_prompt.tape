@@ -6,5 +6,5 @@ Enter
 Wait+Screen /Set Value: TZ/
 Sleep 1s
 Show
-Screenshot ../docs/assets/menu_value_prompt.png
+Screenshot OUT_DIR/menu_value_prompt.png
 Sleep 200ms

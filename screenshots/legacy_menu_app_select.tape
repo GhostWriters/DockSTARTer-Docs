@@ -6,5 +6,5 @@ Enter
 Wait+Screen@5m /< *(Cancel|Done|Back|Exit) *>/
 Sleep 1s
 Show
-Screenshot ../docs/assets/legacy_menu_app_select.png
+Screenshot OUT_DIR/legacy_menu_app_select.png
 Sleep 200ms

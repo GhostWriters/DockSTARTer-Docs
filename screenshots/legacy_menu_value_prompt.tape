@@ -17,5 +17,5 @@ Enter
 Wait+Screen /What would you like set for/
 Sleep 1s
 Show
-Screenshot ../docs/assets/legacy_menu_value_prompt.png
+Screenshot OUT_DIR/legacy_menu_value_prompt.png
 Sleep 200ms

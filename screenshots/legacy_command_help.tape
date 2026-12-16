@@ -6,5 +6,5 @@ Enter
 Wait+Screen /Usage:/
 Sleep 1s
 Show
-Screenshot ../docs/assets/legacy_command_help.png
+Screenshot OUT_DIR/legacy_command_help.png
 Sleep 200ms

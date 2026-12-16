@@ -17,5 +17,5 @@ Enter
 Wait+Screen /Edit Application Variables/
 Sleep 1s
 Show
-Screenshot ../docs/assets/legacy_menu_config_vars.png
+Screenshot OUT_DIR/legacy_menu_config_vars.png
 Sleep 200ms

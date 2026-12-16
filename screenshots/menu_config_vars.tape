@@ -6,5 +6,5 @@ Enter
 Wait+Screen /Configure Dozzle/
 Sleep 1s
 Show
-Screenshot ../docs/assets/menu_config_vars.png
+Screenshot OUT_DIR/menu_config_vars.png
 Sleep 200ms
