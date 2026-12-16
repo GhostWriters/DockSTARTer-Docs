@@ -1,3 +1,6 @@
+# Takes the docs screenshots and uploads them as the "screenshots" artifact.
+# DockSTARTer2's and DockSTARTer's release workflows call it for the release
+# they just made; here it runs when the tapes change, on the latest releases.
 name: Screenshots
 
 on:
@@ -12,6 +15,16 @@ on:
         type: choice
         options: [all, ds2, legacy]
         default: all
+  workflow_call:
+    inputs:
+      set:
+        description: Which screenshots to take (all, ds2 or legacy)
+        type: string
+        default: all
+      tag:
+        description: The release to install for a ds2 or legacy set (default the latest)
+        type: string
+        default: ''
 
 permissions:
   contents: read
@@ -28,18 +41,28 @@ jobs:
     name: Take Screenshots
     runs-on: ubuntu-latest
     steps:
+      # Called from another repo, the tapes still come from this one's main.
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          repository: GhostWriters/DockSTARTer-Docs
+          ref: ${{ github.repository == 'GhostWriters/DockSTARTer-Docs' && github.sha || 'main' }}
           sparse-checkout: screenshots
 
       - name: Choose the set
         id: set
+        env:
+          SET: ${{ inputs.set }}
+          TAG: ${{ inputs.tag }}
         run: |
-          set="${{ github.event.inputs.set }}"
-          case "${set:-all}" in
+          case "${SET:-all}" in
             all) echo "tapes=ds2 legacy" >> "$GITHUB_OUTPUT" ;;
-            *) echo "tapes=${set}" >> "$GITHUB_OUTPUT" ;;
+            ds2 | legacy) echo "tapes=${SET}" >> "$GITHUB_OUTPUT" ;;
+            *) echo "Unknown set '${SET}'" >&2; exit 1 ;;
+          esac
+          case "${SET:-all}" in
+            ds2) echo "ds2_tag=${TAG}" >> "$GITHUB_OUTPUT" ;;
+            legacy) echo "ds1_tag=${TAG}" >> "$GITHUB_OUTPUT" ;;
           esac
 
       # The status bar shows the hostname.
@@ -68,9 +91,10 @@ jobs:
         if: contains(steps.set.outputs.tapes, 'ds2')
         env:
           GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.set.outputs.ds2_tag }}
         run: |
           mkdir -p "${HOME}/.local/bin"
-          gh release download --repo GhostWriters/DockSTARTer2 --pattern 'ds2_*_linux_amd64.tar.gz' --dir "${RUNNER_TEMP}"
+          gh release download ${TAG:+"${TAG}"} --repo GhostWriters/DockSTARTer2 --pattern 'ds2_*_linux_amd64.tar.gz' --dir "${RUNNER_TEMP}"
           tar -xzf "${RUNNER_TEMP}"/ds2_*_linux_amd64.tar.gz -C "${HOME}/.local/bin" ds2
           echo "${HOME}/.local/bin" >> "$GITHUB_PATH"
 
@@ -86,9 +110,10 @@ jobs:
         if: contains(steps.set.outputs.tapes, 'legacy')
         env:
           GH_TOKEN: ${{ github.token }}
-        # At the latest release's tag, so the status bar shows its version.
+          TAG: ${{ steps.set.outputs.ds1_tag }}
+        # At a release's tag, so the status bar shows its version.
         run: |
-          tag="$(gh release view --repo GhostWriters/DockSTARTer --json tagName --jq .tagName)"
+          tag="${TAG:-$(gh release view --repo GhostWriters/DockSTARTer --json tagName --jq .tagName)}"
           git clone https://github.com/GhostWriters/DockSTARTer "${HOME}/.dockstarter"
           git -C "${HOME}/.dockstarter" checkout -q "${tag}"
           bash "${HOME}/.dockstarter/main.sh" -y -i
