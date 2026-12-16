@@ -10,7 +10,8 @@
 # With no arguments it takes every tape.
 #
 # OUT_DIR is where the PNGs go (default: the docs repo's docs/assets);
-# NTRECORD is the ntrecord to run.
+# NTRECORD is the ntrecord to run. With oxipng installed, each PNG is
+# optimized.
 set -euo pipefail
 OUT_DIR="${OUT_DIR:-$(dirname "$0")/../docs/assets}"
 mkdir -p "${OUT_DIR}"
@@ -19,15 +20,25 @@ NTRECORD="${NTRECORD:-ntrecord}"
 cd "$(dirname "$0")"
 mkdir -p out
 
+[[ $# -gt 0 ]] || set -- ds2 legacy
 tapes=()
-for arg in "${@:-ds2 legacy}"; do
-	for word in ${arg}; do
-		case "${word}" in
-			ds2) mapfile -t -O "${#tapes[@]}" tapes < <(ls -- *.tape | grep -v -E '^(settings|legacy_.*)\.tape$' | sed 's/\.tape$//') ;;
-			legacy) mapfile -t -O "${#tapes[@]}" tapes < <(ls -- legacy_*.tape | sed 's/\.tape$//') ;;
-			*) tapes+=("${word}") ;;
-		esac
-	done
+for arg in "$@"; do
+	case "${arg}" in
+		ds2)
+			for file in *.tape; do
+				case "${file}" in
+					settings.tape | legacy_*) ;;
+					*) tapes+=("${file%.tape}") ;;
+				esac
+			done
+			;;
+		legacy)
+			for file in legacy_*.tape; do
+				tapes+=("${file%.tape}")
+			done
+			;;
+		*) tapes+=("${arg}") ;;
+	esac
 done
 
 # DS1's value prompt tape moves down its list, which starts on the first
@@ -42,7 +53,7 @@ fi
 # DS1's variables tape moves down its list of added apps to Dozzle.
 DOZZLE_DOWN=0
 if [[ " ${tapes[*]} " == *" legacy_menu_config_vars "* ]]; then
-	added=$(ds --list-added 2>/dev/null | tr -d '\r\000' | sed 's/\x1b[[(][0-9;]*[A-Za-z]//g' | grep -v -E '\[[A-Z]+ *\]' || true)
+	added=$(ds --list-added 2> /dev/null | tr -d '\r\000' | sed 's/\x1b[[(][0-9;]*[A-Za-z]//g' | grep -v -E '\[[A-Z]+ *\]' || true)
 	DOZZLE_DOWN=$(($(grep -n -i -x -m1 dozzle <<< "${added}" | cut -d: -f1) - 1))
 fi
 
@@ -50,6 +61,13 @@ for name in "${tapes[@]}"; do
 	echo "Taking ${name}"
 	run=".run-${name}.tape"
 	sed -e "s/TZ_DOWN/${TZ_DOWN}/" -e "s/DOZZLE_DOWN/${DOZZLE_DOWN}/" -e "s#OUT_DIR#${OUT_DIR}#" "${name}.tape" > "${run}"
-	"${NTRECORD}" "${run}" || { rm -f "${run}"; exit 1; }
+	"${NTRECORD}" "${run}" || {
+		rm -f "${run}"
+		exit 1
+	}
 	rm -f "${run}"
+	# Lossless, so ImgBot has nothing left to do.
+	if command -v oxipng > /dev/null; then
+		oxipng -q -o max --strip safe "${OUT_DIR}/${name}.png"
+	fi
 done

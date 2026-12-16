@@ -55,6 +55,11 @@ jobs:
           tar -xzf "${RUNNER_TEMP}/${file}" -C "${RUNNER_TEMP}/ntrecord"
           echo "NTRECORD=${RUNNER_TEMP}/ntrecord/ntrecord" >> "$GITHUB_ENV"
 
+      - name: Install oxipng
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq oxipng
+
       - name: Install DockSTARTer2
         if: contains(steps.set.outputs.tapes, 'ds2')
         env:
@@ -67,7 +72,9 @@ jobs:
 
       - name: Set up DockSTARTer2
         if: contains(steps.set.outputs.tapes, 'ds2')
+        # --config-no-setcap stops the TUI asking to grant file capabilities.
         run: |
+          ds2 -y --config-no-setcap
           ds2 -y -a dozzle
           ds2 -y --env-set "TZ=${TZ_VALUE}"
 
