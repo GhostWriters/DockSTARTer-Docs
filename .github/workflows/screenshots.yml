@@ -137,13 +137,18 @@ jobs:
           TAG: ${{ steps.set.outputs.ds1_tag }}
           COMMIT: ${{ inputs.ds1_commit }}
         # At a release's tag, so the status bar shows its version. With a
-        # commit, the tag is made here only: the release is not tagged yet.
+        # commit, the release is not tagged yet: a mirror with the tag stands in
+        # for GitHub as origin, so the update check doesn't flag the newest
+        # release on GitHub as an update.
         run: |
           tag="${TAG:-$(gh release view --repo GhostWriters/DockSTARTer --json tagName --jq .tagName)}"
-          git clone https://github.com/GhostWriters/DockSTARTer "${HOME}/.dockstarter"
+          repo=https://github.com/GhostWriters/DockSTARTer
           if [[ -n "${COMMIT}" ]]; then
-            git -C "${HOME}/.dockstarter" tag "${tag}" "${COMMIT}"
+            git clone -q --bare "${repo}" "${RUNNER_TEMP}/dockstarter.git"
+            git -C "${RUNNER_TEMP}/dockstarter.git" tag "${tag}" "${COMMIT}"
+            repo="${RUNNER_TEMP}/dockstarter.git"
           fi
+          git clone "${repo}" "${HOME}/.dockstarter"
           git -C "${HOME}/.dockstarter" checkout -q "${tag}"
           bash "${HOME}/.dockstarter/main.sh" -y -i
 
