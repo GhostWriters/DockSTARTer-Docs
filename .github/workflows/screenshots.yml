@@ -1,6 +1,7 @@
 # Takes the docs screenshots and uploads them as the "screenshots" artifact.
-# DockSTARTer2's and DockSTARTer's release workflows call it for the release
-# they just made; here it runs when the tapes change, on the latest releases.
+# DockSTARTer2's release workflow calls it with the release's build before
+# tagging, DockSTARTer's for the release it just made; here it runs when the
+# tapes change, on the latest releases.
 name: Screenshots
 
 on:
@@ -23,6 +24,10 @@ on:
         default: all
       tag:
         description: The release to install for a ds2 or legacy set (default the latest)
+        type: string
+        default: ''
+      ds2_artifact:
+        description: An artifact of the calling run holding a ds2 binary to use instead of a release's
         type: string
         default: ''
 
@@ -87,15 +92,30 @@ jobs:
           echo "${OXIPNG_SHA256}  ${RUNNER_TEMP}/${file}" | sha256sum -c -
           sudo dpkg -i "${RUNNER_TEMP}/${file}"
 
+      # A release's own build, before it is tagged, so the tag can hold its
+      # screenshots.
+      - name: Download DockSTARTer2
+        if: contains(steps.set.outputs.tapes, 'ds2') && inputs.ds2_artifact != ''
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: ${{ inputs.ds2_artifact }}
+          path: ${{ runner.temp }}/ds2
+
       - name: Install DockSTARTer2
         if: contains(steps.set.outputs.tapes, 'ds2')
         env:
+          ARTIFACT: ${{ inputs.ds2_artifact }}
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ steps.set.outputs.ds2_tag }}
         run: |
           mkdir -p "${HOME}/.local/bin"
-          gh release download ${TAG:+"${TAG}"} --repo GhostWriters/DockSTARTer2 --pattern 'ds2_*_linux_amd64.tar.gz' --dir "${RUNNER_TEMP}"
-          tar -xzf "${RUNNER_TEMP}"/ds2_*_linux_amd64.tar.gz -C "${HOME}/.local/bin" ds2
+          if [[ -n "${ARTIFACT}" ]]; then
+            # Artifacts drop the executable bit.
+            install -m 755 "${RUNNER_TEMP}/ds2/ds2" "${HOME}/.local/bin/ds2"
+          else
+            gh release download ${TAG:+"${TAG}"} --repo GhostWriters/DockSTARTer2 --pattern 'ds2_*_linux_amd64.tar.gz' --dir "${RUNNER_TEMP}"
+            tar -xzf "${RUNNER_TEMP}"/ds2_*_linux_amd64.tar.gz -C "${HOME}/.local/bin" ds2
+          fi
           echo "${HOME}/.local/bin" >> "$GITHUB_PATH"
 
       - name: Set up DockSTARTer2
