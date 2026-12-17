@@ -1,7 +1,7 @@
 # Takes the docs screenshots and uploads them as the "screenshots" artifact.
-# DockSTARTer2's release workflow calls it with the release's build before
-# tagging, DockSTARTer's for the release it just made; here it runs when the
-# tapes change, on the latest releases.
+# DockSTARTer2's and DockSTARTer's release workflows call it before tagging,
+# with the release's build or commit; here it runs when the tapes change, on
+# the latest releases.
 name: Screenshots
 
 on:
@@ -28,6 +28,10 @@ on:
         default: ''
       ds2_artifact:
         description: An artifact of the calling run holding a ds2 binary to use instead of a release's
+        type: string
+        default: ''
+      ds1_commit:
+        description: A DockSTARTer commit to install, tagged locally as tag, before its release exists
         type: string
         default: ''
 
@@ -131,10 +135,15 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ steps.set.outputs.ds1_tag }}
-        # At a release's tag, so the status bar shows its version.
+          COMMIT: ${{ inputs.ds1_commit }}
+        # At a release's tag, so the status bar shows its version. With a
+        # commit, the tag is made here only: the release is not tagged yet.
         run: |
           tag="${TAG:-$(gh release view --repo GhostWriters/DockSTARTer --json tagName --jq .tagName)}"
           git clone https://github.com/GhostWriters/DockSTARTer "${HOME}/.dockstarter"
+          if [[ -n "${COMMIT}" ]]; then
+            git -C "${HOME}/.dockstarter" tag "${tag}" "${COMMIT}"
+          fi
           git -C "${HOME}/.dockstarter" checkout -q "${tag}"
           bash "${HOME}/.dockstarter/main.sh" -y -i
 
