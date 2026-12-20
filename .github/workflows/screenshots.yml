@@ -1,13 +1,15 @@
 # Takes the docs screenshots and uploads them as the "screenshots" artifact.
 # DockSTARTer2's and DockSTARTer's release workflows call it before tagging,
 # with the release's build or commit; here it runs when the tapes change, on
-# the latest releases.
+# the latest releases. With the screenshots, versions/ in the artifact holds
+# the versions each set shows, for screenshots/versions/.
 name: Screenshots
 
 on:
   push:
     paths:
       - screenshots/**
+      - '!screenshots/versions/**'
       - .github/workflows/screenshots.yml
   workflow_dispatch:
     inputs:
@@ -163,6 +165,28 @@ jobs:
           OUT_DIR: ${{ runner.temp }}/screenshots
         # Without CI: DS1's menus cancel themselves when CI is true.
         run: env -u CI bash screenshots/take.sh ${{ steps.set.outputs.tapes }}
+
+      # <set>-app and <set>-templates, as the app's own --version reports them.
+      - name: Record the versions
+        env:
+          OUT_DIR: ${{ runner.temp }}/screenshots
+          TAPES: ${{ steps.set.outputs.tapes }}
+        run: |
+          set -euo pipefail
+          mkdir -p "${OUT_DIR}/versions"
+          version_of() { sed 's/\x1b\[[0-9;]*m//g; s/\r//g' <<< "$1" | sed -n -E "s/^$2 \[(v[^]]+)\].*/\1/p" | head -n1; }
+          for set in ${TAPES}; do
+            case "${set}" in
+              ds2) out=$(ds2 --version 2>&1) app=DockSTARTer2 ;;
+              legacy) out=$(env -u CI ds -V 2>&1) app=DockSTARTer ;;
+            esac
+            app_version=$(version_of "${out}" "${app}")
+            templates_version=$(version_of "${out}" DockSTARTer-Templates)
+            [[ -n ${app_version} && -n ${templates_version} ]] || { echo "No versions in ${set}'s --version:" >&2; echo "${out}" >&2; exit 1; }
+            echo "${app_version}" > "${OUT_DIR}/versions/${set}-app"
+            echo "${templates_version}" > "${OUT_DIR}/versions/${set}-templates"
+            echo "${set}: ${app_version}, templates ${templates_version}"
+          done
 
       - name: Upload the screenshots
         if: always()

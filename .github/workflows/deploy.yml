@@ -10,6 +10,61 @@ on:
   workflow_dispatch:
 
 jobs:
+  # The screenshots show the latest releases: a set whose versions in
+  # screenshots/versions/ aren't the latest is retaken and merged, which
+  # deploys again. The site deploys now either way.
+  check-screenshots:
+    name: Check Screenshots
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    outputs:
+      set: ${{ steps.check.outputs.set }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          sparse-checkout: screenshots/versions
+
+      - name: Compare with the latest releases
+        id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          latest() { gh release view --repo "GhostWriters/$1" --json tagName --jq .tagName; }
+          templates="$(gh release list --repo GhostWriters/DockSTARTer-Templates --limit 50 \
+            --json tagName --jq '[.[] | select(.tagName | test("^v[0-9.]+$"))][0].tagName')"
+          recorded() { cat "screenshots/versions/$1" 2> /dev/null || true; }
+          stale=()
+          for set in ds2 legacy; do
+            case "${set}" in
+              ds2) app="$(latest DockSTARTer2)" ;;
+              legacy) app="$(latest DockSTARTer)" ;;
+            esac
+            if [[ $(recorded "${set}-app") != "${app}" || $(recorded "${set}-templates") != "${templates}" ]]; then
+              echo "${set}: shows $(recorded "${set}-app") with templates $(recorded "${set}-templates"); latest ${app} with ${templates}"
+              stale+=("${set}")
+            fi
+          done
+          case "${#stale[@]}" in
+            0) set=none ;;
+            1) set="${stale[0]}" ;;
+            *) set=all ;;
+          esac
+          echo "set=${set}" >> "$GITHUB_OUTPUT"
+
+  update-screenshots:
+    name: Update Screenshots
+    needs: [check-screenshots]
+    if: needs.check-screenshots.outputs.set != 'none'
+    permissions:
+      contents: read
+    uses: ./.github/workflows/screenshots-update.yml
+    with:
+      set: ${{ needs.check-screenshots.outputs.set }}
+    secrets:
+      SCREENSHOTS_PAT: ${{ secrets.SCREENSHOTS_PAT }}
+
   build_and_deploy:
     name: Build and Deploy
     runs-on: ubuntu-latest

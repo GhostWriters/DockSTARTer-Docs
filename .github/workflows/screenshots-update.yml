@@ -1,0 +1,86 @@
+# Retakes screenshot sets for this site only, with the latest releases, and
+# merges them with their versions in screenshots/versions/. deploy.yml calls it
+# when the versions there aren't the latest releases'. DockSTARTer and
+# DockSTARTer2 update their own copies at their releases.
+name: Update Screenshots
+
+on:
+  workflow_call:
+    inputs:
+      set:
+        description: Which screenshots to take (all, ds2 or legacy)
+        type: string
+        required: true
+    secrets:
+      SCREENSHOTS_PAT:
+        required: true
+  workflow_dispatch:
+    inputs:
+      set:
+        description: Which screenshots to take
+        type: choice
+        options: [all, ds2, legacy]
+        default: all
+
+permissions:
+  contents: read
+
+# One update at a time; a queued one retakes with whatever is latest then.
+concurrency:
+  group: screenshots-update
+  cancel-in-progress: false
+
+jobs:
+  take:
+    name: Take Screenshots
+    uses: ./.github/workflows/screenshots.yml
+    with:
+      set: ${{ inputs.set }}
+
+  pull-request:
+    name: Open Pull Request
+    needs: [take]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          token: ${{ secrets.SCREENSHOTS_PAT }}
+          path: repo
+
+      - name: Download the screenshots
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: screenshots
+          path: screenshots
+
+      - name: Open a pull request
+        working-directory: repo
+        env:
+          GH_TOKEN: ${{ secrets.SCREENSHOTS_PAT }}
+          SET: ${{ inputs.set }}
+        run: |
+          set -euo pipefail
+          cp ../screenshots/*.png docs/assets/
+          mkdir -p screenshots/versions
+          cp ../screenshots/versions/* screenshots/versions/
+          if [[ -z $(git status --porcelain -- docs/assets screenshots/versions) ]]; then
+            echo "No screenshots or versions changed."
+            exit 0
+          fi
+          shown=$(for f in screenshots/versions/*; do echo "- $(basename "$f"): $(cat "$f")"; done)
+          branch="screenshots-update-${SET}"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git checkout -b "${branch}"
+          git add -- docs/assets screenshots/versions
+          git commit -q -m "Update the ${SET} screenshots to the latest releases"
+          git push -f origin "${branch}"
+          if [[ -z $(gh pr list --head "${branch}" --state open --json number --jq '.[].number') ]]; then
+            gh pr create --base main --head "${branch}" \
+              --title "Update the ${SET} screenshots to the latest releases" \
+              --body "$(printf 'Taken by the Update Screenshots workflow. The screenshots now show:\n\n%s' "${shown}")"
+          fi
+          # Merged now, skipping the review rule as the token's owner (an
+          # admin) may; the merge redeploys the site.
+          gh pr merge "${branch}" --squash --delete-branch --admin
