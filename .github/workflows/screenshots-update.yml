@@ -68,17 +68,19 @@ jobs:
             echo "No screenshots or versions changed."
             exit 0
           fi
+          title="Update the ${SET} screenshots to the latest releases"
+          [[ ${SET} != all ]] || title="Update all the screenshots to the latest releases"
           shown=$(for f in screenshots/versions/*; do echo "- $(basename "$f"): $(cat "$f")"; done)
           branch="screenshots-update-${SET}"
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git checkout -b "${branch}"
           git add -- docs/assets screenshots/versions
-          git commit -q -m "Update the ${SET} screenshots to the latest releases"
+          git commit -q -m "${title}"
           git push -f origin "${branch}"
           if [[ -z $(gh pr list --head "${branch}" --state open --json number --jq '.[].number') ]]; then
             gh pr create --base main --head "${branch}" \
-              --title "Update the ${SET} screenshots to the latest releases" \
+              --title "${title}" \
               --body "$(printf 'Taken by the Update Screenshots workflow. The screenshots now show:\n\n%s' "${shown}")"
           fi
           # Merged now, skipping the review rule as the token's owner (an
