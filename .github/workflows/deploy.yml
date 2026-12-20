@@ -11,8 +11,9 @@ on:
 
 jobs:
   # The screenshots show the latest releases: a set whose versions in
-  # screenshots/versions/ aren't the latest is retaken and merged, which
-  # deploys again. The site deploys now either way.
+  # screenshots/versions/ are older than the latest is retaken and merged,
+  # which deploys again. Newer is a release whose screenshots merged before
+  # its tag, so it stays. The site deploys now either way.
   check-screenshots:
     name: Check Screenshots
     if: github.event_name != 'pull_request'
@@ -35,13 +36,20 @@ jobs:
           templates="$(gh release list --repo GhostWriters/DockSTARTer-Templates --limit 50 \
             --json tagName --jq '[.[] | select(.tagName | test("^v[0-9.]+$"))][0].tagName')"
           recorded() { cat "screenshots/versions/$1" 2> /dev/null || true; }
+          # True when the set's recorded version is missing or older than $2.
+          behind() {
+            local have
+            have=$(recorded "$1")
+            [[ -z ${have} ]] && return 0
+            [[ ${have} != "$2" && $(printf '%s\n%s\n' "${have}" "$2" | sort -V | head -n1) == "${have}" ]]
+          }
           stale=()
           for set in ds2 legacy; do
             case "${set}" in
               ds2) app="$(latest DockSTARTer2)" ;;
               legacy) app="$(latest DockSTARTer)" ;;
             esac
-            if [[ $(recorded "${set}-app") != "${app}" || $(recorded "${set}-templates") != "${templates}" ]]; then
+            if behind "${set}-app" "${app}" || behind "${set}-templates" "${templates}"; then
               echo "${set}: shows $(recorded "${set}-app") with templates $(recorded "${set}-templates"); latest ${app} with ${templates}"
               stale+=("${set}")
             fi
