@@ -1,13 +1,13 @@
-# Shared by every tape: a 210x56 grid in a window frame, 1920x1080 in all at
+# Shared by every tape: a 156x56 grid in a window frame, 1434x1080 in all at
 # font size 15 (9x18 cells), and DS2's ANSI palette (xterm's defaults, as in
 # DS2's colorutil.go).
-# Width:  210*9 + 2*(Padding+Margin) = 1890 + 30 = 1920
+# Width:  156*9 + 2*(Padding+Margin) = 1404 + 30 = 1434
 # Height: 56*18 + WindowBarSize + 2*(Padding+Margin) = 1008 + 42 + 30 = 1080
-# Padding 7 keeps the 10 px corners clear of the grid. Below 208 columns the
-# Dozzle editor's comment lines wrap.
+# Padding 7 keeps the 10 px corners clear of the grid. Fewer columns than a
+# 16:9 frame make the text bigger on the site; long editor lines wrap.
 Set Shell bash
 Set FontSize 15
-Set Columns 210
+Set Columns 156
 Set Rows 56
 Set WindowBar Colorful
 Set WindowBarSize 42
