@@ -71,3 +71,13 @@ sudo lsof -i :5353
 ```
 
 which will show you that Google Chrome is using the port you need. In this case you could just close Chrome, but there may be applications you need to uninstall for this to work properly.
+
+### Mouse clicks do nothing on a server's own screen or a virtual machine's display
+
+These screens are Linux text consoles, where clicks only reach DockSTARTer2 through a mouse service that passes them on. `consolation` does. On Debian and Ubuntu, install it on that machine with:
+
+```bash
+sudo apt install consolation
+```
+
+`gpm` doesn't pass clicks on to DockSTARTer2. The keyboard works without either of them, and so does the mouse over SSH in a terminal that supports it.
