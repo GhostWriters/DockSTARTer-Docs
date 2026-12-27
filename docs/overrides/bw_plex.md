@@ -5,13 +5,13 @@
 
 ## Description
 
-[bw_plex](https://github.com/Hellowlol/bw_plex) is a tool for skipping intro and outro for plex.
+[bw_plex](https://github.com/Hellowlol/bw_plex) is a tool for skipping intros and outros in Plex.
 
 ## Install/Setup
 
 ### ENV Variable
 
-The bw_plex override uses Variables that you will need to update your `.env` with the below example.
+The bw_plex override uses variables that you will need to add to your `.env`, as in the example below.
 
 ```ENV
 BW_PLEX_TOKEN=your_plex_x_token

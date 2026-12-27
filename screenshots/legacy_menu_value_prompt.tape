@@ -14,7 +14,7 @@ Sleep 1s
 Down@100ms TZ_DOWN
 Sleep 500ms
 Enter
-Wait+Screen /What would you like set for/
+Wait+Screen /What would you like (to )?set for/
 Sleep 1s
 Show
 Screenshot OUT_DIR/legacy_menu_value_prompt.png

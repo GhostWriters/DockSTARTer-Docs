@@ -110,7 +110,7 @@ names are lowercase letters and digits.
 
 Add the `<APPNAME><__INSTANCE>__IMAGE_SOURCE` variable to the app's `.env` so
 users can find it, and list the images in the app's README. The badge table at
-the top of the README has a row for each image, labelled with its source name;
+the top of the README has a row for each image, labeled with its source name;
 the default image's row comes first, as the table's header, marked
 `(default)`:
 

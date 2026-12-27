@@ -5,7 +5,7 @@
 
 ## Description
 
-[Autoscan](https://github.com/Cloudbox/autoscan) replaces the default Plex and Emby behaviour for picking up changes on the file system.
+[Autoscan](https://github.com/Cloudbox/autoscan) replaces the default Plex and Emby behavior for picking up changes on the file system.
 
 ## Install/Setup
 

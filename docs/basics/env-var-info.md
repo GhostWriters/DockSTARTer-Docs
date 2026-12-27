@@ -1,5 +1,7 @@
 # .env Variable Info
 
+These are the global variables, at the top of `~/.config/compose/.env`. Each app's own variables are explained on its page and by the comments in its `.env.app.<appname>` file.
+
 ## COMPOSE_HTTP_TIMEOUT
 
 - Default value: `60`
@@ -8,9 +10,23 @@ Description:
 See [Compose HTTP Timeout](https://docs.docker.com/compose/reference/envvars/#compose_http_timeout)
 This can be increased if you are seeing timeout issues when running compose. It is uncommon to need to adjust this option, but has been seen most commonly on very low powered CPU systems (older raspberry pi) or systems with failing storage (hard drives).
 
+## DOCKER_COMPOSE_FOLDER
+
+- System Detected value: `~/.config/compose`
+
+Description:
+The folder that holds `.env` and `docker-compose.yml`. DockSTARTer2 sets this itself. Use `ds2 --config-compose-folder <folder>` to change it.
+
+## DOCKER_CONFIG_FOLDER
+
+- System Detected value: `~/.config`
+
+Description:
+The folder that the config and compose folders are in by default. DockSTARTer2 sets this itself. Use `ds2 --config-folder <folder>` to change it.
+
 ## DOCKER_GID
 
-- System Detected value: The owner of the `docker` group on your system
+- System Detected value: The ID of the `docker` group on your system
 - Default value: `999`
 
 Description:
@@ -19,10 +35,30 @@ Default ID given to the `docker` group when it is created by [Docker](https://ge
 ## DOCKER_HOSTNAME
 
 - System Detected value: The hostname of your system
-- Default value: `DockSTARTer` (because we don't want it to be accidentally blank)
 
 Description:
 All containers have their own `<APPNAME>__HOSTNAME` they use, but the user can use this variable for their own containers if they choose.
+
+## DOCKER_MULTIPLE_STORAGE
+
+- Default value: `OFF`
+
+Description:
+Set to `ON` to use more than one storage folder. See `DOCKER_VOLUME_STORAGE2` below.
+
+## DOCKER_STORAGE_ON
+
+- Default value: `YES`
+
+Description:
+Whether `DOCKER_VOLUME_STORAGE` is mounted in containers. An app's `<APPNAME>__STORAGE_ON` variable overrides it for that app; blank uses this value.
+
+## DOCKER_STORAGE2_ON, DOCKER_STORAGE3_ON, DOCKER_STORAGE4_ON
+
+- Default value: `NO`
+
+Description:
+The same for the other storage folders, which also need `DOCKER_MULTIPLE_STORAGE` set to `ON`. Each app has matching variables, such as `<APPNAME>__STORAGE2_ON`.
 
 ## DOCKER_VOLUME_CONFIG
 
@@ -32,13 +68,28 @@ All containers have their own `<APPNAME>__HOSTNAME` they use, but the user can u
 Description:
 This is the directory where all your containers' configuration is saved to.
 
+## DOCKER_VOLUME_DOCKER_SOCKET
+
+- System Detected value: The socket your Docker listens on
+- Default value: `/var/run/docker.sock`
+
+Description:
+Mounted in the containers that work with Docker itself, such as Watchtower, Dozzle and Portainer.
+
 ## DOCKER_VOLUME_STORAGE
 
 - System Detected value: `~/storage`
 - Default value: `~/storage`
 
 Description:
-This directory will be mounted under `/storage` inside every container across DS. There is no specific use for this directory, it can be used however you like.
+This directory will be mounted under `/storage` inside every container that has storage turned on (see `DOCKER_STORAGE_ON`). There is no specific use for this directory, it can be used however you like.
+
+## DOCKER_VOLUME_STORAGE2, DOCKER_VOLUME_STORAGE3, DOCKER_VOLUME_STORAGE4
+
+- Default value: `~/storage2`, `~/storage3` and `~/storage4`
+
+Description:
+More storage directories, mounted under `/storage2`, `/storage3` and `/storage4`. They are only used with `DOCKER_MULTIPLE_STORAGE` set to `ON`, in the apps that have them turned on (see `DOCKER_STORAGE2_ON`).
 
 ## GLOBAL_LAN_NETWORK
 
@@ -62,13 +113,20 @@ This IP address will be used as a default name server for some installed applica
 Description:
 This IP address will be used as a default name server for some installed applications.
 
+## HOME
+
+- System Detected value: Your home folder
+
+Description:
+Used in the values of other variables. DockSTARTer2 sets this itself.
+
 ## PGID
 
 - System Detected value: Detects the ID of your group
 - Default value: `1000` because this is the most common default on supported OS
 
 Description:
-This value can be obtained by using `id -g $USER`.
+The group your containers run as, and that owns their files. This value can be obtained by using `id -g $USER`.
 
 ## PUID
 
@@ -76,15 +134,22 @@ This value can be obtained by using `id -g $USER`.
 - Default value: `1000` because this is the most common default on supported OS
 
 Description:
-This value can be obtained by using `id -u $USER`.
+The user your containers run as, and that owns their files. This value can be obtained by using `id -u $USER`.
 
 ## TZ
 
-- System Detected value: Uses the value found in `/etc/timezone`
-- Default value: `America/Chicago` because that's @nemchik's timezone (CST)
+- System Detected value: Your system's timezone, from `/etc/timezone` or `/etc/localtime`
+- Default value: `Etc/UTC`, if it can't be found
 
 Description:
 System timezone, see [list of TZ Database Time Zones](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones).
+
+## UMASK
+
+- Default value: `022`
+
+Description:
+The permissions that containers that support it take away from the files they create. `022` lets others read files but not change them; `002` lets the group change them too.
 
 ## DEPRECATED VARS
 
@@ -117,7 +182,7 @@ This directory will be mounted under `/downloads` inside any container that is u
 
 DEPRECATION NOTICE: This variable is now deprecated in favor of `DOCKER_VOLUME_STORAGE` which is mounted as a volume in all containers as `/storage`. This variable will be completely removed from all DockSTARTer app templates and no longer mounted as a volume at the end of 2020. The variable will not be removed from your `.env` file, however it will be sorted into the application specific variables at the bottom. If you require the volume you can continue using it via an [override](https://dockstarter.com/overrides/introduction).
 
-- System Detected value: `~/Audioooks`
+- System Detected value: `~/Audiobooks`
 - Default value: `/mnt/medialibrary/audiobooks`
 
 Description:
@@ -205,7 +270,7 @@ This directory will be used to store `ovpn` configurations that will be used by 
 - Default value: Empty
 
 Description:
-This is the password you use to login to your VPN provider.
+This is the password you use to log in to your VPN provider.
 
 ### VPN_PROV
 
@@ -218,7 +283,7 @@ Description:
 - Default value: Empty
 
 Description:
-This is the username you use to login with to your VPN provider.
+This is the username you use to log in to your VPN provider.
 
 ### VPN_WGDIR
 

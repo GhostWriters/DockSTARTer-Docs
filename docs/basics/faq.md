@@ -53,7 +53,7 @@ Additionally, you can also use [Dozzle](https://dockstarter.com/apps/dozzle/) if
 
 ### Creating network "compose_default" with the default driver ERROR: could not find an available, non-overlapping IPv4 address pool among the defaults to assign to the network
 
-This error can occur if your connected to a VPN while setting up the containers. Simply temporarily disconnect your VPN connection until the containers have been created and then reconnect again.
+This error can occur if you're connected to a VPN while setting up the containers. Simply temporarily disconnect your VPN connection until the containers have been created and then reconnect again.
 
 ### Starting containers and getting the following or a similar error message: "listen udp 0.0.0.0:5353: bind: address already in use"
 

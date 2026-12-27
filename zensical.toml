@@ -17,16 +17,10 @@ extra_javascript = [
 	"javascripts/tablesort.js",
 ]
 
-# Navigation structure and ordering now come from docs/.nav.yml (and a
-# .nav.yml per subfolder) via the awesome-nav plugin below, instead of a
-# hardcoded array here -- this also gives native glob support for
-# apps/*.md, replacing the old inject_apps_nav.py CI workaround.
+# The order of the pages is in docs/.nav.yml and the .nav.yml of each folder.
 [project.plugins.awesome-nav]
 
-# fireflyiii/kitana/overseerr/petio/requestrr's override docs were merged
-# into their app docs; discord.md and advanced/overrides.md are legacy
-# bookmarked paths. All five used to be `template: redirect.html` stub
-# pages; the redirects plugin now generates those redirect pages itself.
+# Addresses that others may still link to.
 [project.plugins.redirects]
 redirect_maps."discord.md" = "https://discord.gg/xR3cyUb"
 redirect_maps."advanced/overrides.md" = "overrides/introduction.md"
@@ -36,11 +30,6 @@ redirect_maps."overrides/overseerr.md" = "apps/overseerr.md"
 redirect_maps."overrides/petio.md" = "apps/petio.md"
 redirect_maps."overrides/requestrr.md" = "apps/requestrr.md"
 
-# extra.analytics / extra.status are mkdocs-material config keys carried over
-# from mkdocs.yml -- unverified whether zensical's bootstrap schema supports
-# either; not present (active or commented) in zensical's own bootstrap
-# template. Test after build; drop if zensical rejects or silently ignores
-# them.
 [project.extra.analytics]
 provider = "google"
 property = "G-QVNLHE95FS"

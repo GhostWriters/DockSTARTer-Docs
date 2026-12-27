@@ -5,7 +5,7 @@
 
 ## Description
 
-[Conreq](https://github.com/Archmonger/Conreq) is a application for managing requests for your media library. It integrates with your existing services such as Sonarr, and Radarr! (Like Ombi)
+[Conreq](https://github.com/Archmonger/Conreq) is an application for managing requests for your media library. It integrates with your existing services such as Sonarr and Radarr! (Like Ombi)
 
 ## Install/Setup
 
