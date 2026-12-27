@@ -1,6 +1,7 @@
 # Legacy Command Reference
 
-> Note: This page is about the original DockSTARTer, which you run with `ds`. For DockSTARTer2, see [Command Reference](../basics/command-reference.md).
+!!! warning "Legacy DockSTARTer"
+    This page is about the original DockSTARTer, which you run with `ds`. For DockSTARTer2, see [Command Reference](../basics/command-reference.md).
 
 This is what `ds --help` shows: every command there is. To see the help for only one command, name it after `--help`:
 

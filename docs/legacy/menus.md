@@ -1,6 +1,7 @@
 # Using the Legacy Menus
 
-> Note: This page is about the original DockSTARTer, which you run with `ds`. For DockSTARTer2, see [Using the Menus](../basics/menus.md).
+!!! warning "Legacy DockSTARTer"
+    This page is about the original DockSTARTer, which you run with `ds`. For DockSTARTer2, see [Using the Menus](../basics/menus.md).
 
 Run `ds` by itself to open the menus. They work with the keyboard, and in most terminals you can click the items and the buttons too.
 
