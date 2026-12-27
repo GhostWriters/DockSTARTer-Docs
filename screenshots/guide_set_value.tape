@@ -1,6 +1,6 @@
 # callout left "Type a | value" > \S+
 # callout left "Or pick | one" Original Value +" ... Mount Folder
-# callout bottom "Trial hint" Done
+# callout bottom "Use this value" Done
 # callout bottom "Back to the | saved value" Reset
 Output out/guide_set_value.txt
 Source settings.tape
