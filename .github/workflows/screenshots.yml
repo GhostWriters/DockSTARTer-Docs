@@ -16,16 +16,16 @@ on:
       set:
         description: Which screenshots to take
         type: choice
-        options: [all, ds2, legacy]
+        options: [all, ds2, guide, legacy]
         default: all
   workflow_call:
     inputs:
       set:
-        description: Which screenshots to take (all, ds2 or legacy)
+        description: Which screenshots to take (all, or one or more of ds2, guide and legacy)
         type: string
         default: all
       tag:
-        description: The release to install for a ds2 or legacy set (default the latest)
+        description: The release to install, of DockSTARTer for legacy, else of DockSTARTer2 (default the latest)
         type: string
         default: ''
       ds2_artifact:
@@ -66,14 +66,19 @@ jobs:
           SET: ${{ inputs.set }}
           TAG: ${{ inputs.tag }}
         run: |
-          case "${SET:-all}" in
-            all) echo "tapes=ds2 legacy" >> "$GITHUB_OUTPUT" ;;
-            ds2 | legacy) echo "tapes=${SET}" >> "$GITHUB_OUTPUT" ;;
-            *) echo "Unknown set '${SET}'" >&2; exit 1 ;;
-          esac
-          case "${SET:-all}" in
-            ds2) echo "ds2_tag=${TAG}" >> "$GITHUB_OUTPUT" ;;
+          tapes="${SET:-all}"
+          [[ ${tapes} != all ]] || tapes="ds2 guide legacy"
+          for set in ${tapes}; do
+            case "${set}" in
+              ds2 | guide | legacy) ;;
+              *) echo "Unknown set '${set}'" >&2; exit 1 ;;
+            esac
+          done
+          echo "tapes=${tapes}" >> "$GITHUB_OUTPUT"
+          case "${tapes}" in
             legacy) echo "ds1_tag=${TAG}" >> "$GITHUB_OUTPUT" ;;
+            *legacy*) ;;
+            *) echo "ds2_tag=${TAG}" >> "$GITHUB_OUTPUT" ;;
           esac
 
       # The status bar shows the hostname.
@@ -101,14 +106,14 @@ jobs:
       # A release's own build, before it is tagged, so the tag can hold its
       # screenshots.
       - name: Download DockSTARTer2
-        if: contains(steps.set.outputs.tapes, 'ds2') && inputs.ds2_artifact != ''
+        if: steps.set.outputs.tapes != 'legacy' && inputs.ds2_artifact != ''
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: ${{ inputs.ds2_artifact }}
           path: ${{ runner.temp }}/ds2
 
       - name: Install DockSTARTer2
-        if: contains(steps.set.outputs.tapes, 'ds2')
+        if: steps.set.outputs.tapes != 'legacy'
         env:
           ARTIFACT: ${{ inputs.ds2_artifact }}
           GH_TOKEN: ${{ github.token }}
@@ -125,7 +130,7 @@ jobs:
           echo "${HOME}/.local/bin" >> "$GITHUB_PATH"
 
       - name: Set up DockSTARTer2
-        if: contains(steps.set.outputs.tapes, 'ds2')
+        if: steps.set.outputs.tapes != 'legacy'
         # --config-no-setcap stops the TUI asking to grant file capabilities.
         run: |
           ds2 -y --config-no-setcap
@@ -177,7 +182,7 @@ jobs:
           version_of() { sed 's/\x1b\[[0-9;]*m//g; s/\r//g' <<< "$1" | sed -n -E "s/^$2 \[(v[^]]+)\].*/\1/p" | head -n1; }
           for set in ${TAPES}; do
             case "${set}" in
-              ds2) out=$(ds2 --version 2>&1) app=DockSTARTer2 ;;
+              ds2 | guide) out=$(ds2 --version 2>&1) app=DockSTARTer2 ;;
               legacy) out=$(env -u CI ds -V 2>&1) app=DockSTARTer ;;
             esac
             app_version=$(version_of "${out}" "${app}")
