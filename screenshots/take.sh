@@ -13,6 +13,9 @@
 #   <tape>         tapes by name, without .tape
 # With no arguments it takes every tape.
 #
+# DockSTARTer draws its menus with dialog. A tape with the comment
+# "# engine whiptail" gets them drawn by whiptail.
+#
 # OUT_DIR is where the pictures go (default: the docs repo's docs/assets);
 # NTRECORD is the ntrecord to run. With oxipng installed, each PNG is
 # optimized.
@@ -81,11 +84,13 @@ for name in "${tapes[@]}"; do
 	# A move of 0 is dropped: ntrecord needs a count of at least 1.
 	sed -e "s/TZ_DOWN/${TZ_DOWN}/" -e "s/DOZZLE_DOWN/${DOZZLE_DOWN}/" -e "s#OUT_DIR#${OUT_DIR}#" \
 		-e '/^Down@[^ ]* 0$/d' "${name}.tape" > "${run}"
-	"${NTRECORD}" "${run}" || {
-		rm -f "${run}"
-		exit 1
-	}
+	engine=$(sed -n 's/^# engine //p' "${name}.tape")
+	[[ -z ${engine} ]] || ds --config-display-engine "${engine}"
+	failed=0
+	"${NTRECORD}" "${run}" || failed=1
+	[[ -z ${engine} ]] || ds --config-display-engine dialog
 	rm -f "${run}"
+	[[ ${failed} == 0 ]] || exit 1
 	callouts=$(grep -c '^# callout ' "${name}.tape" || true)
 	png="${OUT_DIR}/${name}.png"
 	[[ ${callouts} == 0 ]] || png="out/${name}.png"

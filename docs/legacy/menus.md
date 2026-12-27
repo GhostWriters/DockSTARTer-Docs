@@ -61,14 +61,14 @@ In a list with `[ ]` or `( )`, such as the themes, `Enter` uses the item that is
 
 ## Whiptail
 
-DockSTARTer draws its menus with a program called `dialog`, as in the pictures on these pages. If that isn't installed, it uses `whiptail`, which can only show two buttons. Some things are in a different place then:
+DockSTARTer's menus were first drawn by a program called `whiptail`. In 2025 they moved to `dialog`, which the other pictures on these pages show. To get the `whiptail` menus back, use **Display Engine** in the **Options** menu, or run `ds --config-display-engine whiptail`. DockSTARTer also uses `whiptail` if `dialog` isn't installed.
 
-| With `dialog` | With `whiptail` |
-| --- | --- |
-| **Exit** in every menu | Go **Back** to the main menu, and choose **Exit** there |
-| **Edit**, to type a value | Choose `<CUSTOM VALUE>` in the list |
-| **Remove**, to delete a variable | Open the variable, and choose **DELETE** in the list |
+This is the screen for [changing a value](editing-variables.md#changing-a-value) in `whiptail`:
 
-To choose between them, use **Display Engine** in the **Options** menu.
+[![The screen for a value in whiptail, with three numbered parts](../assets/legacy_guide_whiptail.svg)](../assets/legacy_guide_whiptail.svg)
 
-If the keys do nothing on a screen that `whiptail` draws, press `Tab` first, to get from the text to the list.
+1. **DELETE** deletes the variable. The list of variables has no **Remove** button for that.
+2. **`<CUSTOM VALUE>`** lets you type a value, because there's no **Edit** button.
+3. **Two buttons** are all that `whiptail` can show. So the other menus have no **Exit** either: go **Back** to the main menu, and choose **Exit** there.
+
+Themes don't change the colors of `whiptail`, and of the **Display Options**, only **Large Buttons** is for it.
