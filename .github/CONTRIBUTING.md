@@ -14,7 +14,7 @@ This repository holds the pages of [dockstarter.com](https://dockstarter.com). T
 ## Writing
 
 - Link to other pages of the site with relative links, such as `../basics/faq.md`.
-- Use `ds2` in commands. The older `ds` is only for the Legacy DockSTARTer page.
+- Use `ds2` in commands. The older `ds` is only for the Legacy DockSTARTer pages.
 
 ## Building the Site
 

@@ -80,10 +80,13 @@ class Screen:
         width, height = struct.unpack(">II", self.png[16:24])
         self.zoom = WIDTH / width
         self.width, self.height = WIDTH, height * self.zoom
-        self.columns = (width - LEFT - RIGHT) // CELL_W
+        self.columns, more_w = divmod(width - LEFT - RIGHT, CELL_W)
+        count, more_h = divmod(height - TOP - BOTTOM, CELL_H)
         self.rows = read_rows(text, self.columns)
-        if height != TOP + len(self.rows) * CELL_H + BOTTOM:
+        if more_w or more_h or len(self.rows) > count:
             fail(f"{png} isn't framed as in settings.tape")
+        # The text leaves out empty rows at the bottom.
+        self.rows += [" " * self.columns] * (count - len(self.rows))
 
     def x(self, column):
         return (LEFT + column * CELL_W) * self.zoom
@@ -96,7 +99,7 @@ def read_rows(path, columns):
     """Returns the last screen in the text output, a string of one character per cell
     for each row."""
     with open(path, encoding="utf-8") as file:
-        screens = file.read().split("\u2500" * 80 + "\n")
+        screens = re.split("^\u2500{80}\n", file.read(), flags=re.MULTILINE)
     rows = []
     for line in screens[-2].splitlines():
         cells = ""

@@ -1,0 +1,6 @@
+nav:
+  - Getting Started: index.md
+  - Using the Menus: menus.md
+  - Choosing Apps: choosing-apps.md
+  - Editing Variables: editing-variables.md
+  - Command Reference: command-reference.md

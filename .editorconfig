@@ -38,8 +38,8 @@ indent_style = space
 indent_size = 2
 end_of_line = lf
 
-# The output of ds2 --help, with its own indentation.
-[ds2_help.txt]
+# The output of ds --help and ds2 --help, with its own indentation.
+[{ds,ds2}_help.txt]
 indent_style = unset
 indent_size = unset
 
