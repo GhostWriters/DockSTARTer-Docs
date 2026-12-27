@@ -44,9 +44,9 @@ jobs:
             [[ ${have} != "$2" && $(printf '%s\n%s\n' "${have}" "$2" | sort -V | head -n1) == "${have}" ]]
           }
           stale=()
-          for set in ds2 legacy; do
+          for set in ds2 guide legacy; do
             case "${set}" in
-              ds2) app="$(latest DockSTARTer2)" ;;
+              ds2 | guide) app="$(latest DockSTARTer2)" ;;
               legacy) app="$(latest DockSTARTer)" ;;
             esac
             if behind "${set}-app" "${app}" || behind "${set}-templates" "${templates}"; then
@@ -54,12 +54,7 @@ jobs:
               stale+=("${set}")
             fi
           done
-          case "${#stale[@]}" in
-            0) set=none ;;
-            1) set="${stale[0]}" ;;
-            *) set=all ;;
-          esac
-          echo "set=${set}" >> "$GITHUB_OUTPUT"
+          echo "set=${stale[*]:-none}" >> "$GITHUB_OUTPUT"
 
   update-screenshots:
     name: Update Screenshots

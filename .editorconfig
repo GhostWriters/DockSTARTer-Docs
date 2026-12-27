@@ -38,6 +38,11 @@ indent_style = space
 indent_size = 2
 end_of_line = lf
 
+# The output of ds2 --help, with its own indentation.
+[ds2_help.txt]
+indent_style = unset
+indent_size = unset
+
 [*.toml]
 indent_style = tab
 end_of_line = lf

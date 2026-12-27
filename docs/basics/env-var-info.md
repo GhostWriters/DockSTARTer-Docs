@@ -1,6 +1,6 @@
 # .env Variable Info
 
-These are the global variables, at the top of `~/.config/compose/.env`. Each app's own variables are explained on its page and by the comments in its `.env.app.<appname>` file.
+These are the global variables, at the top of `~/.config/compose/.env`. The ones that most apps have come [after them](#app-variables). [Editing Variables](editing-variables.md) shows how to change them.
 
 ## COMPOSE_HTTP_TIMEOUT
 
@@ -150,6 +150,25 @@ System timezone, see [list of TZ Database Time Zones](https://en.wikipedia.org/w
 
 Description:
 The permissions that containers that support it take away from the files they create. `022` lets others read files but not change them; `002` lets the group change them too.
+
+## App Variables
+
+Each app has its own variables in `.env` too. They start with the app's name and two underscores. These are the ones that you'll see most:
+
+| Variable | What it does |
+| --- | --- |
+| `<APPNAME>__ENABLED` | `true` runs the app. `false` turns it off, and keeps its settings |
+| `<APPNAME>__TAG` | The version of the app's image. `latest` is the usual one |
+| `<APPNAME>__IMAGE_SOURCE` | Which image to use, for apps that have [more than one](../images/image-sources.md) |
+| `<APPNAME>__PORT_8989` | Your computer's port for the app. Only change the value; the number in the name is the app's usual port. See [Port Conflicts](port-conflicts.md) |
+| `<APPNAME>__CONTAINER_NAME` | The name of the app's container |
+| `<APPNAME>__HOSTNAME` | The name that the app sees as the name of its computer |
+| `<APPNAME>__RESTART` | When Docker starts the app again by itself. `unless-stopped`, the usual one, means always, unless you stopped it. The others are `always`, `on-failure` and `no` |
+| `<APPNAME>__NETWORK_MODE` | Usually blank. `service:gluetun` sends the app's traffic through [a VPN](../advanced/vpn-info.md), `host` uses your computer's network directly, and `none` turns the network off |
+| `<APPNAME>__STORAGE_ON` | Whether the app gets your storage folder. Blank does what [`DOCKER_STORAGE_ON`](#docker_storage_on) says. The same goes for `__STORAGE2_ON` and so on |
+| `<APPNAME>__VOLUME_...` | Another folder that the app uses. It's created if it doesn't exist |
+
+An app can have others, which are explained on its page. The settings of the app itself are in its `.env.app.<appname>` file, with comments on what they do.
 
 ## DEPRECATED VARS
 

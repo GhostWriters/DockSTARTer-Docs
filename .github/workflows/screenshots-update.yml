@@ -8,7 +8,7 @@ on:
   workflow_call:
     inputs:
       set:
-        description: Which screenshots to take (all, ds2 or legacy)
+        description: Which screenshots to take (all, or one or more of ds2, guide and legacy)
         type: string
         required: true
     secrets:
@@ -19,7 +19,7 @@ on:
       set:
         description: Which screenshots to take
         type: choice
-        options: [all, ds2, legacy]
+        options: [all, ds2, guide, legacy]
         default: all
 
 permissions:
@@ -61,17 +61,17 @@ jobs:
           SET: ${{ inputs.set }}
         run: |
           set -euo pipefail
-          cp ../screenshots/*.png docs/assets/
+          find ../screenshots -maxdepth 1 -type f -exec cp -t docs/assets {} +
           mkdir -p screenshots/versions
           cp ../screenshots/versions/* screenshots/versions/
           if [[ -z $(git status --porcelain -- docs/assets screenshots/versions) ]]; then
             echo "No screenshots or versions changed."
             exit 0
           fi
-          title="Update the ${SET} screenshots to the latest releases"
+          title="Update the ${SET// / and } screenshots to the latest releases"
           [[ ${SET} != all ]] || title="Update all the screenshots to the latest releases"
           shown=$(for f in screenshots/versions/*; do echo "- $(basename "$f"): $(cat "$f")"; done)
-          branch="screenshots-update-${SET}"
+          branch="screenshots-update-${SET// /-}"
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git checkout -b "${branch}"

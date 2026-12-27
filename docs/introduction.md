@@ -8,6 +8,16 @@
 - DockSTARTer is here to give you the freedom to choose what you want to run.
 - DockSTARTer allows you to run apps that are not included using [Overrides / Introduction](https://dockstarter.com/overrides/introduction).
 
+## What You Can Do With It
+
+- [Choose from more than 180 apps](basics/choosing-apps.md), and run the same one more than once
+- [Change their settings](basics/editing-variables.md) in an editor that explains them and suggests values
+- Start, stop and update your apps [from the menus](basics/menus.md), with the keyboard or the mouse, or [with commands](basics/command-line-usage.md)
+- [Open the menus from another computer](advanced/server.md), over SSH or in a browser
+- [Change how the menus look](basics/appearance.md)
+- [Choose which image an app uses](images/image-sources.md)
+- [Change the apps that come with it](overrides/introduction.md), and [add your own](advanced/user-templates.md)
+
 ## What DockSTARTer Is Not
 
 - DockSTARTer is not a pre-made set of apps that run an exact way (you get to choose what to run and how to run it).

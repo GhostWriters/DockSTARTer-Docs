@@ -1,70 +1,83 @@
 # Backups
 
-## THIS IS DEPRECATED AND REMOVED FROM DOCKSTARTER AS OF 01/01/2020
+## What DockSTARTer2 Backs Up
 
-## Creating backups
+Before DockSTARTer2 updates your variable files, it copies them to a new folder in `~/.config/appdata/.compose.backups`. The name of that folder has the date and the time, such as `compose.20261227.09.41.17`. It has:
 
-DockSTARTer menu has an option for `Backup Config`, or you can use one of `ds -b min` / `ds -b med` / `ds -b max` to create backups.
+- `.env` and your `.env.app.<appname>` files
+- your [override file](../overrides/introduction.md), if you have one
 
-> Min: Backs up your .env file
-> Med: Backs up your .env file and the config folder for any enabled app
-> Max: Backs up your .env file and any config folder found in your DOCKER_VOLUME_CONFIG. Apps will be stopped before running a backup and started after completing a backup.
-
-Med and Max also support pre/post commands in between each app (so you could disable uptime monitors for example)
-Min, Med, and Max support pre/post commands for the entire run. These commands can be set in `.env`
-
-## Scheduling backups
-
-It is recommended to setup a cron job using `sudo crontab -e` and adding a line like
+When it makes a new backup, it removes the ones that are more than 3 days old. To make one now:
 
 ```bash
-0 2 * * * /home/<USER>/.dockstarter/main.sh -b min
+ds2 -f -e
 ```
 
-or
+## Going Back to a Backup
+
+Pick the folder with the right time, and copy what's in it back:
 
 ```bash
-0 2 * * * /home/<USER>/.dockstarter/main.sh -b med
+ls ~/.config/appdata/.compose.backups
+cp -a ~/.config/appdata/.compose.backups/compose.20261227.09.41.17/. ~/.config/compose/
+ds2 -c
 ```
 
-or
+If you only want to look something up, open the files with a text editor.
+
+## Backing Up Everything
+
+DockSTARTer2 doesn't back up your apps' own settings and data. These three folders together have everything you need to set up your apps again, on the same computer or on another one:
+
+| Folder | What it has |
+| --- | --- |
+| `~/.config/compose` | Your variables, your override file and your app templates |
+| `~/.config/appdata` | Your apps' settings, databases and other files |
+| `~/.config/dockstarter2` | DockSTARTer2's own settings, and your themes and tints |
+
+This puts them in one file on another disk. The apps are stopped while it runs, so that their databases don't change halfway:
 
 ```bash
-0 2 * * * /home/<USER>/.dockstarter/main.sh -b max
+ds2 -c stop
+sudo tar --numeric-owner -czf /mnt/backup/ds2.tar.gz \
+    -C ~/.config compose appdata dockstarter2
+ds2 -c start
 ```
 
-Which would make a daily backup at 2 AM.
+`sudo` is there because some apps' files belong to other users, and `--numeric-owner` keeps those users right on another computer too. Keep the file somewhere safe, because it has the passwords from your variables in it.
 
-## Backup retention
+> Note: Your media and downloads aren't in these folders. They are in the ones that `DOCKER_VOLUME_STORAGE` and the other storage variables point to.
 
-The snapshot backup is created into `${BACKUP_CONFDIR}/<appname>.001`. If the folder `<appname>.001` exists already it is rotated to `<appname>.002` and so on, up to `<appname>.512` by default (this can be adjusted), thereafter it is removed. So if you create one backup per night, for example with a cronjob, then this retention policy gives you 512 days of retention. This is useful but this can require too much disk space, that is why we have included a non-linear distribution policy. In short, we keep only the oldest backup in the range 257-512, and also in the range 129-256, and so on. This exponential distribution in time of the backups retains more backups in the short term and less in the long term; it keeps only 10 or 11 backups but spans a retention of 257-512 days.
-In the following table you can see on each column the different steps of the rotation, where each column shows the current set of snapshots (limited from `<appname>.1` to `<appname>.16` in this example):
+To have it done on a schedule, use an app such as [Duplicati](../apps/duplicati.md), which can also send the backup to another computer or to a cloud service.
+
+## Restoring Everything
+
+[Install DockSTARTer2](../README.md#getting-started) if it isn't there any more. Then unpack the file, and start your apps:
 
 ```bash
-1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1
-2   2   2   2   2   2   2   2   2   2   2   2   2   2   2   2   2
-    3       3       3       3       3       3       3       3
-4       4       4       4       4       4       4       4       4
-    5               5               5               5
-        6               6               6               6
-            7               7               7               7
-8               8               8               8               8
-    9                               9
-        10                              10
-            11                              11
-                12                              12
-                    13                              13
-                        14                              14
-                            15                              15
-16                              16                              16
+mkdir -p ~/.config
+sudo tar -xzpf /mnt/backup/ds2.tar.gz -C ~/.config
+ds2 -c
 ```
 
-To save more disk space, `rsync` will make hard links for each file of `<appname>.001` that already existed in `<appname>.002` with identical content, timestamps and ownerships.
+### On Another Computer
 
-## Deleting backups
+Do these things after you unpack the file, and before you start your apps:
 
-Backups created by DockSTARTer will be protected with a special attribute called `immutable` that makes the backups read only to all users including root. This is done to protect your backups from accidental deletion. Backups will be rotated through retention as described above because the backup script handles the immutable attribute. If you need to delete a backup manually you will first need to remove the immutable attribute from the folder using `sudo chattr -R -i /path/to/backup/<appname>.###`
+1. Compare your user's ID with the one you had. `id` shows it. If it was `1000`, for example, and is `1001` now, give your files to the new one:
 
-## Credits
+    ```bash
+    cd ~/.config
+    sudo chown -R --from=1000:1000 1001:1001 compose appdata dockstarter2
+    ```
 
-The backup function is strongly borrowed from [http://www.pointsoftware.ch/en/howto-local-and-remote-snapshot-backup-using-rsync-with-hard-links/](http://www.pointsoftware.ch/en/howto-local-and-remote-snapshot-backup-using-rsync-with-hard-links/) which has sections explaining how the `rsync` process works, including information about hard links (backups don't take up as much space as you think!)
+2. Empty the variables that describe the old computer. DockSTARTer2 fills in the right values for the new one:
+
+    ```bash
+    ds2 --env-set PUID=
+    ds2 --env-set PGID=
+    ds2 --env-set DOCKER_GID=
+    ds2 --env-set GLOBAL_LAN_NETWORK=
+    ```
+
+3. Make sure that the folders in your storage variables exist there. `ds2 --edit-global` shows them.
