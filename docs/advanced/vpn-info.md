@@ -2,7 +2,7 @@
 
 ## VPN Services available to use through DockSTARTer
 
-VPN use is only available where we have found a easily configured container that runs as its own self contained unit.
+VPN use is only available where we have found an easily configured container that runs as its own self contained unit.
 
 - [Gluetun](../apps/gluetun.md): a VPN client other apps share. Set an app's
   `<APPNAME>__NETWORK_MODE` in `.env` to `'service:gluetun'`, e.g.
@@ -35,7 +35,7 @@ sudo reboot
 
 ## Use a VPN for _everything_
 
-If you require VPN on all connections it is recommended to install OpenVPN as you normally would ( in `/etc/openvpn` etc etc) and then have the Docker service started and stopped by the up / down scripts.
+If you require VPN on all connections it is recommended to install OpenVPN as you normally would (in `/etc/openvpn` etc.) and then have the Docker service started and stopped by the up / down scripts.
 
 You can disable auto starting of the containers by disabling the docker service. An example provided by a user in our community for Ubuntu:
 
@@ -63,4 +63,4 @@ else
 fi
 ```
 
-If you make changes to your `.env` file you will need to run `ds2 -c`. If you stop the OpenVPN service, thereby stopping Docker, DockSTARTER might fail. Start your OpenVPN service and run `ds2 -c` again if it didn't work.
+If you make changes to your `.env` file you will need to run `ds2 -c`. If you stop the OpenVPN service, thereby stopping Docker, DockSTARTer2 might fail. Start your OpenVPN service and run `ds2 -c` again if it didn't work.

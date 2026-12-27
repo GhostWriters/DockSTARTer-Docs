@@ -12,7 +12,7 @@ _Compose_ works by reading [YAML (\*.yml)](https://en.wikipedia.org/wiki/YAML#Ex
 
 - **DO NOT EDIT THESE FILES DIRECTLY.** _Overriding_ these settings is easy but you must create a new file first. See the [Overrides / Introduction](https://dockstarter.com/overrides/introduction) page.
 
-YML files are akin to XML files and below is an example:
+Below is an example of what they hold for an app:
 
 ```yaml
 services:
@@ -23,6 +23,9 @@ services:
       - PGID=${PGID?}
       - PUID=${PUID?}
       - TZ=${TZ?}
+    image: lscr.io/linuxserver/sonarr:${SONARR__TAG?}
+    ports:
+      - ${SONARR__PORT_8989?}:8989
     restart: ${SONARR__RESTART?}
     volumes:
       - /etc/localtime:/etc/localtime:ro
@@ -48,9 +51,9 @@ This section contains a list of variables added for the application.  They are g
 
 ## Volumes
 
-During the Getting Started section, you set **volumes** for your configuration, download and media etc in the`GLOBAL` section.
+During the Getting Started section, you set **volumes** for your configuration, download and media etc in the `GLOBAL` section.
 
-The path to Sonarr's config in the above example, broken up, is `${DOCKER_VOLUME_CONFIG}/sonarr` then the deliminator `:` followed by `/config`
+The path to Sonarr's config in the above example, broken up, is `${DOCKER_VOLUME_CONFIG}/sonarr` then the delimiter `:` followed by `/config`
 
 `${DOCKER_VOLUME_CONFIG}/sonarr` is the path on your computer that Sonarr will see when it looks in `/config`. In this way, all your Containers will have their own private folder in your global config mount.
 
@@ -60,10 +63,10 @@ The `${DOCKER_VOLUME_STORAGE}` location is public to all apps that need it. That
 
 ## Ports
 
-The ports for access to (and from) your apps are manipulated in your `.env` settings. I use the Sonarr example a lot but if you're not familiar, it's default port is `8989`.
+The ports for access to (and from) your apps are manipulated in your `.env` settings. I use the Sonarr example a lot but if you're not familiar, its default port is `8989`.
 
-`SONARR__PORT_8989=6969`
+`SONARR__PORT_8989='6969'`
 
 If you were to edit the `.env` for sonarr to the above, and run the generator again, you would then access Sonarr at `http://app.address:6969/calendar` instead of the default port, 8989.
 
-- **Do not change your apps internal ports unless you know what you are doing.** For instance, if you change Sonarr's internal port to 4545, it will still listen on 8989 by default. So then, you won't be able to access the WebGUI and without that, I don't even know where to begin changing the port in Sonarr's config files. And unless you want to run Transmission and RuTorrent side by side, I can't think of a good reason to change them in `.env` either.
+- **Do not change your app's internal ports unless you know what you are doing.** For instance, if you change Sonarr's internal port to 4545, it will still listen on 8989 by default. So then, you won't be able to access the WebGUI and without that, I don't even know where to begin changing the port in Sonarr's config files. And unless you want to run Transmission and RuTorrent side by side, I can't think of a good reason to change them in `.env` either.

@@ -9,23 +9,6 @@
 
 ## Install/Setup
 
-### Config File
-
-Nginx Proxy Manager requires a Configuration file named `config.json`. This file needs to be in the appdata folder for NPM before it is started.
-
-```json
-{
-  "database": {
-    "engine": "mysql",
-    "host": "db",
-    "name": "npm",
-    "user": "npm",
-    "password": "npm",
-    "port": "3306"
-  }
-}
-```
-
 ### Example Docker Compose Override
 
 ```yaml
@@ -39,8 +22,9 @@ services:
       - "443:443"
     restart: unless-stopped
     volumes:
-      - ${DOCKER_VOLUME_CONFIG}/proxymanager/config.json:/app/config/config.json
       - ${DOCKER_VOLUME_CONFIG}/proxymanager/data:/data
       - ${DOCKER_VOLUME_CONFIG}/proxymanager/letsencrypt:/etc/letsencrypt
       - ${DOCKER_VOLUME_STORAGE}:/storage
 ```
+
+It keeps its settings in a SQLite database in the `data` folder. To use a MySQL or MariaDB database instead, see its [setup instructions](https://nginxproxymanager.com/setup/).
