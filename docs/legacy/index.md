@@ -1,6 +1,6 @@
 # Legacy DockSTARTer
 
-[![DockSTARTer](assets/logo.png)](https://dockstarter.com)
+[![DockSTARTer](../assets/logo.png)](https://dockstarter.com)
 
 [![Supporters on Open Collective](https://img.shields.io/opencollective/all/DockSTARTer.svg?style=flat-square&color=607D8B&logo=opencollective&logoColor=white)](#supporters)
 [![Discord chat](https://img.shields.io/discord/477959324183035936.svg?style=flat-square&color=607D8B&logo=discord&logoColor=white)](https://dockstarter.com/discord)
@@ -9,19 +9,21 @@
 [![GitHub license](https://img.shields.io/github/license/GhostWriters/DockSTARTer.svg?style=flat-square&color=607D8B&logo=github&logoColor=white)](https://github.com/GhostWriters/DockSTARTer/blob/main/LICENSE)
 [![GitHub Workflow Status](https://img.shields.io/github/actions/workflow/status/GhostWriters/DockSTARTer/tests.yml?style=flat-square&color=607D8B&logo=github&logoColor=white&branch=main)](https://github.com/GhostWriters/DockSTARTer/actions?query=workflow%3ARun%20Tests+branch%3Amain)
 
+These pages are about the original DockSTARTer, which you run with `ds`. The other pages of this site are about [DockSTARTer2](../README.md), which you run with `ds2`. To change over, see [Moving to DockSTARTer2](#moving-to-dockstarter2).
+
 The main goal of DockSTARTer is to make it quick and easy to get up and running with Docker.
 
 You may choose to rely on DockSTARTer for various changes to your Docker system or use DockSTARTer as a stepping stone and learn to do more advanced configurations.
 
-![Main Menu](assets/legacy_menu_main.png "Main Menu")
+![Main Menu](../assets/legacy_menu_main.png "Main Menu")
 
-![App Select](assets/legacy_menu_app_select.png "App Select")
+![App Select](../assets/legacy_menu_app_select.png "App Select")
 
-![Variable Select](assets/legacy_menu_config_vars.png "Variable Select")
+![Variable Select](../assets/legacy_menu_config_vars.png "Variable Select")
 
-![Value Prompt](assets/legacy_menu_value_prompt.png "Value Prompt")
+![Value Prompt](../assets/legacy_menu_value_prompt.png "Value Prompt")
 
-![Command Line Interface](assets/legacy_command_help.png "Command Line Interface")
+![Command Line Interface](../assets/legacy_command_help.png "Command Line Interface")
 
 ## Getting Started
 
@@ -146,7 +148,15 @@ sudo reboot
 ds
 ```
 
-To run DockSTARTer, use the command above. You should now see the main menu from the screenshots. Select `Configuration` and then `Full Setup`, and you will be guided through selecting apps and starting containers.
+To run DockSTARTer, use the command above. You should now see the main menu from the screenshots. Select `Configuration` and then `Full Setup`, and you will be guided through your settings and selecting apps. After that, select `Start All Applications`.
+
+These pages explain the menus with pictures:
+
+- [Using the Menus](menus.md)
+- [Choosing Apps](choosing-apps.md)
+- [Editing Variables](editing-variables.md)
+
+The [Command Reference](command-reference.md) lists the commands you can use instead.
 
 ### Install Dependencies
 
@@ -163,6 +173,17 @@ This does the following:
 When it finishes, it reminds you to reboot, which is required after the first run.
 
 See our [documentation](https://dockstarter.com/introduction/) for more detailed information.
+
+## Moving to DockSTARTer2
+
+DockSTARTer2 works with the same files, so your apps and their settings stay as they are:
+
+1. Run `ds -u` to update DockSTARTer once more, because DockSTARTer2 can't take over a very old version.
+2. [Install DockSTARTer2](../README.md#getting-started) next to it.
+3. Run `ds2`. The first time, it takes over DockSTARTer's own settings, such as your folders and your theme.
+4. Run `ds2 -c` to start your apps with it.
+
+From then on, use `ds2` in place of `ds`. Once you no longer need the original, [uninstall it](../advanced/uninstall.md#legacy-dockstarter).
 
 ## Support
 

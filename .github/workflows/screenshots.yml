@@ -16,16 +16,16 @@ on:
       set:
         description: Which screenshots to take
         type: choice
-        options: [all, ds2, guide, legacy]
+        options: [all, ds2, guide, legacy, legacy_guide]
         default: all
   workflow_call:
     inputs:
       set:
-        description: Which screenshots to take (all, or one or more of ds2, guide and legacy)
+        description: Which screenshots to take (all, or one or more of ds2, guide, legacy and legacy_guide)
         type: string
         default: all
       tag:
-        description: The release to install, of DockSTARTer for legacy, else of DockSTARTer2 (default the latest)
+        description: The release to install, if the sets are all for the same app (default the latest)
         type: string
         default: ''
       ds2_artifact:
@@ -67,19 +67,23 @@ jobs:
           TAG: ${{ inputs.tag }}
         run: |
           tapes="${SET:-all}"
-          [[ ${tapes} != all ]] || tapes="ds2 guide legacy"
+          [[ ${tapes} != all ]] || tapes="ds2 guide legacy legacy_guide"
+          ds1=false ds2=false
           for set in ${tapes}; do
             case "${set}" in
-              ds2 | guide | legacy) ;;
+              ds2 | guide) ds2=true ;;
+              legacy | legacy_guide) ds1=true ;;
               *) echo "Unknown set '${set}'" >&2; exit 1 ;;
             esac
           done
-          echo "tapes=${tapes}" >> "$GITHUB_OUTPUT"
-          case "${tapes}" in
-            legacy) echo "ds1_tag=${TAG}" >> "$GITHUB_OUTPUT" ;;
-            *legacy*) ;;
-            *) echo "ds2_tag=${TAG}" >> "$GITHUB_OUTPUT" ;;
-          esac
+          # A tag is for one app. With both, their latest releases are used.
+          [[ ${ds1} != "${ds2}" ]] || TAG=""
+          {
+            echo "tapes=${tapes}"
+            echo "ds1=${ds1}"
+            echo "ds2=${ds2}"
+            echo "tag=${TAG}"
+          } >> "$GITHUB_OUTPUT"
 
       # The status bar shows the hostname.
       - name: Set the hostname
@@ -106,18 +110,18 @@ jobs:
       # A release's own build, before it is tagged, so the tag can hold its
       # screenshots.
       - name: Download DockSTARTer2
-        if: steps.set.outputs.tapes != 'legacy' && inputs.ds2_artifact != ''
+        if: steps.set.outputs.ds2 == 'true' && inputs.ds2_artifact != ''
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: ${{ inputs.ds2_artifact }}
           path: ${{ runner.temp }}/ds2
 
       - name: Install DockSTARTer2
-        if: steps.set.outputs.tapes != 'legacy'
+        if: steps.set.outputs.ds2 == 'true'
         env:
           ARTIFACT: ${{ inputs.ds2_artifact }}
           GH_TOKEN: ${{ github.token }}
-          TAG: ${{ steps.set.outputs.ds2_tag }}
+          TAG: ${{ steps.set.outputs.tag }}
         run: |
           mkdir -p "${HOME}/.local/bin"
           if [[ -n "${ARTIFACT}" ]]; then
@@ -130,7 +134,7 @@ jobs:
           echo "${HOME}/.local/bin" >> "$GITHUB_PATH"
 
       - name: Set up DockSTARTer2
-        if: steps.set.outputs.tapes != 'legacy'
+        if: steps.set.outputs.ds2 == 'true'
         # --config-no-setcap stops the TUI asking to grant file capabilities.
         run: |
           ds2 -y --config-no-setcap
@@ -138,10 +142,10 @@ jobs:
           ds2 -y --env-set "TZ=${TZ_VALUE}"
 
       - name: Install DockSTARTer
-        if: contains(steps.set.outputs.tapes, 'legacy')
+        if: steps.set.outputs.ds1 == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
-          TAG: ${{ steps.set.outputs.ds1_tag }}
+          TAG: ${{ steps.set.outputs.tag }}
           COMMIT: ${{ inputs.ds1_commit }}
         # At a release's tag, so the status bar shows its version. With a
         # commit, the release is not tagged yet: a mirror with the tag stands in
@@ -160,7 +164,7 @@ jobs:
           bash "${HOME}/.dockstarter/main.sh" -y -i
 
       - name: Set up DockSTARTer
-        if: contains(steps.set.outputs.tapes, 'legacy')
+        if: steps.set.outputs.ds1 == 'true'
         run: |
           ds -y -a dozzle
           ds -y --env-set "TZ=${TZ_VALUE}"
@@ -183,7 +187,7 @@ jobs:
           for set in ${TAPES}; do
             case "${set}" in
               ds2 | guide) out=$(ds2 --version 2>&1) app=DockSTARTer2 ;;
-              legacy) out=$(env -u CI ds -V 2>&1) app=DockSTARTer ;;
+              legacy | legacy_guide) out=$(env -u CI ds -V 2>&1) app=DockSTARTer ;;
             esac
             app_version=$(version_of "${out}" "${app}")
             templates_version=$(version_of "${out}" DockSTARTer-Templates)

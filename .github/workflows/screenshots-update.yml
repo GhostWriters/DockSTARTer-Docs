@@ -8,7 +8,7 @@ on:
   workflow_call:
     inputs:
       set:
-        description: Which screenshots to take (all, or one or more of ds2, guide and legacy)
+        description: Which screenshots to take (all, or one or more of ds2, guide, legacy and legacy_guide)
         type: string
         required: true
     secrets:
@@ -19,7 +19,7 @@ on:
       set:
         description: Which screenshots to take
         type: choice
-        options: [all, ds2, guide, legacy]
+        options: [all, ds2, guide, legacy, legacy_guide]
         default: all
 
 permissions:
