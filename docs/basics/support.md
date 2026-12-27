@@ -12,6 +12,18 @@ Also check out our subreddit, [/r/DockSTARTer](https://www.reddit.com/r/DockSTAR
 
 [Submit a Bug Report](https://github.com/GhostWriters/DockSTARTer2/issues/new?template=bug_report.md)
 
+## What to Include
+
+These show what the people who help you need to know: your versions and folders, the state of your apps, and the log of the app that doesn't work.
+
+```bash
+ds2 --sysinfo
+ds2 -c status
+ds2 --logs <appname>
+```
+
+If the problem is with DockSTARTer2 itself, its [log](../advanced/settings-and-files.md#the-log) helps too. Remove passwords and anything else that's private before you post it.
+
 ## External Information
 
 Below you will find links to various tutorial videos, blogs, and guides users have made.

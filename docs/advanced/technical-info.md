@@ -61,6 +61,26 @@ The `${DOCKER_VOLUME_STORAGE}` location is public to all apps that need it. That
 
 **Again**, do not edit the default YML files, instead, see the section on [Overrides / Introduction](https://dockstarter.com/overrides/introduction). (Assuming you are reading this page from start to finish for the first time) there is a reason you haven't seen their location yet ;)
 
+## Permissions
+
+Most containers run as the user and the group in `PUID` and `PGID`, so their folders have to belong to that user. When DockSTARTer2 starts an app, it creates the folders that the app needs, and gives them the right owner. That includes the few apps with a folder that has to belong to somebody else. It doesn't change folders that already have files in them.
+
+If an app can't write to its folder, for example because you copied its files there as another user, give the folder back, using your own `PUID` and `PGID`:
+
+```bash
+sudo chown -R 1000:1000 ~/.config/appdata/sonarr
+```
+
+### Without a Password
+
+Linux only lets an administrator give files to another user, so DockSTARTer2 uses `sudo` for that, which may ask for your password. The first time you run DockSTARTer2 on Linux, it offers to do without: the `ds2` program then gets two _capabilities_, `CAP_CHOWN` and `CAP_FOWNER`, which let it change owners and permissions by itself. You can change your answer later:
+
+| Command | What it does |
+| --- | --- |
+| `ds2 --setcap` | Asks the question again |
+| `ds2 --config-setcap` | Turns it on without asking |
+| `ds2 --config-no-setcap` | Turns it off |
+
 ## Ports
 
 The ports for access to (and from) your apps are manipulated in your `.env` settings. I use the Sonarr example a lot but if you're not familiar, its default port is `8989`.

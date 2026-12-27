@@ -45,9 +45,9 @@ With Watchtower your containers will be updated to the latest images automatical
 
 ## General troubleshooting help
 
-You can see the (quite helpful) logs of each container with the `docker logs <appname>` command.
+`ds2 -c status` shows how your apps are doing, with the end of the log of each one that isn't. For the whole log of an app, use `ds2 --logs <appname>`.
 
-Additionally, you can also use [Dozzle](https://dockstarter.com/apps/dozzle/) if you prefer to view logs using your browser.
+You can also use [Dozzle](../apps/dozzle.md) if you prefer to view logs using your browser.
 
 ## Reported Issues
 
@@ -57,20 +57,7 @@ This error can occur if you're connected to a VPN while setting up the container
 
 ### Starting containers and getting the following or a similar error message: "listen udp 0.0.0.0:5353: bind: address already in use"
 
-As you could probably guess this means an application (most likely Plex) is trying to use a port that is already in use.
-You can check which application it is with:
-
-```bash
-sudo lsof -i :<myport>
-```
-
-So in this example it would be:
-
-```bash
-sudo lsof -i :5353
-```
-
-which will show you that Google Chrome is using the port you need. In this case you could just close Chrome, but there may be applications you need to uninstall for this to work properly.
+Another program uses the port that the app wants, which is `5353` here. See [Port Conflicts](port-conflicts.md) for how to find out which one, and what to do about it.
 
 ### Mouse clicks do nothing on a server's own screen or a virtual machine's display
 

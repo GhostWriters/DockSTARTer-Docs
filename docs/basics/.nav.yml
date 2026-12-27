@@ -1,0 +1,13 @@
+nav:
+  - menus.md
+  - choosing-apps.md
+  - editing-variables.md
+  - appearance.md
+  - command-line-usage.md
+  - command-reference.md
+  - env-var-info.md
+  - available-apps.md
+  - migration.md
+  - port-conflicts.md
+  - faq.md
+  - support.md

@@ -1,34 +1,44 @@
 # Port Conflicts
 
-## Issue/Problem
+Only one program at a time can use a port of your computer. If something else has the port that an app needs, the app can't start, and Docker gives an error such as one of these:
 
-During configuration the script exits with an error like the following:
-
-> ERROR: for plex cannot start service plex: driver failed programming external connectivity on endpoint plex
-> (5a4d78fd5ff6c4c1a978ef31): Error starting userland proxy: listen udp 0.0.0.0:5353: bind: address already in use
-> ERROR: Encountered errors while bringing up the project.
-> 2019-02-13 17:38:19 [FATAL] Docker Compose failed.
-
-This is due to another service that has occupied that port disallowing DockSTARTer from installing a service on that port.
-
-## Troubleshooting Methods
-
-As DockSTARTer will check and fail if another service is occupying the port, it is necessary to locate and deal with the conflict.
-
-One way is to locate the service currently occupying the port. You can do the following:
-
-```bash
-# sudo netstat -ltunp | grep -w ':<port>'
-## Example:
-sudo netstat -ltunp | grep -w ':8080'
+```text
+Bind for 0.0.0.0:8080 failed: port is already allocated
+failed to bind host port 0.0.0.0:53/tcp: address already in use
 ```
 
-Once you locate the offending service then you can choose what to do.
+## What Has the Port
 
-## Resolutions/Solutions
+```bash
+ds2 -c status
+```
 
-**Example:** If you have avahi-daemon installed this will conflict with _udp/5353_ port usage for iTunes in Plex if selected. This will cause the script to exit with an [ERROR] and a [FATAL].
+This shows the apps that couldn't start, and what holds their port. If it's another app or container, its name is there. If it's a program on your computer, this finds it, with your port in place of `53`:
 
-One resolution is to change the port being bound during configuration. During configuration change the external port exposed from _5353_ to _5354 (or another unused port)_. This will resolve the conflict.
+```bash
+sudo ss -ltunp | grep ':53 '
+```
 
-Another resolution would be to remove the software that is in conflict. Again as the example above. If you are not using mDNS resolution then avahi-daemon would be unnecessary. Simply remove the package with _`apt remove avahi-daemon`_ from the base server. This will remove the offending service and allow the port to be used by the Docker service.
+## Giving the App Another Port
+
+SABnzbd and qBittorrent both use port `8080`, for example, so one of them needs another one. Open **Configuration** and then **Configure Applications**, choose the app, and change the variable that has the port in its name:
+
+```bash
+SABNZBD__PORT_8080='8081'
+```
+
+Then run `ds2 -c`. From now on, you open the app with the new port, such as `http://192.168.1.10:8081`.
+
+Only change the value, not the number in the variable's name. Most apps keep that port inside their container, and other apps still connect to it there: `http://sabnzbd:8080`.
+
+A few apps, such as qBittorrent, FlareSolverr and Navidrome, use the new port inside their container too. Other apps then connect to that one: `http://qbittorrent:8081`.
+
+## Freeing the Port
+
+Some apps only work with their own port, such as the DNS server of [Pi-hole](../apps/pihole.md) and [AdGuard Home](../apps/adguard.md), which has to be on port `53`. Then the other program has to go. These are common ones:
+
+| Port | What often has it |
+| --- | --- |
+| `53` | `systemd-resolved`, on Ubuntu and others. [Pi-hole's page](../apps/pihole.md) says how to have it give up the port |
+| `80` and `443` | A web server on your computer, such as Apache or Nginx |
+| `5353` | `avahi-daemon`, which finds other devices on your network |

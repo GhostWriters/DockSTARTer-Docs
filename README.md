@@ -198,7 +198,7 @@ ds2
 
 To run DockSTARTer2, use the command above. You should now see the main menu from the screenshots. Select `Configuration` and then `Full Setup`, and you will be guided through selecting apps and starting containers.
 
-See our [documentation](https://dockstarter.com/introduction/) for more detailed information.
+[Using the Menus](https://dockstarter.com/basics/menus/) explains what's on the screen, and the rest of our [documentation](https://dockstarter.com/introduction/) has more detailed information.
 
 ## Support
 
