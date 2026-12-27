@@ -4,13 +4,13 @@ Run `ds2` by itself to open the menus. Everything in them works with the keyboar
 
 ## The Screen
 
-[![The main menu and the DS icon's right-click menu, with eleven numbered parts](../assets/guide_main.svg)](../assets/guide_main.svg)
+[![The main menu and the Options icon's right-click menu, with eleven numbered parts](../assets/guide_main.svg)](../assets/guide_main.svg)
 
-1. **The DS icon** opens the [Options](#options) menu from any screen. On a screen that you opened from there, another click takes you back to where you were.
-2. **Its right-click menu**, which is open in the picture, goes straight to one of those screens, or changes the [session flags](#session-flags).
+1. **The Options icon** opens the [Options](#options) menu from any screen. On a screen that you opened from there, another click takes you back to where you were. The icon is the DS logo if your terminal can show pictures, or else a small box.
+2. **The Options icon's right-click menu**, which is open in the picture, goes straight to one of those screens, or changes the [session flags](#session-flags).
 3. **The name of the computer** (its hostname) that DockSTARTer2 is running on, so you can tell sessions on different computers apart.
 4. **The session flags** change how commands run until you exit. See [Session Flags](#session-flags).
-5. **The logo** opens this site.
+5. **The name DockSTARTer2**, shown as a logo or as text, opens this site.
 6. **The version of DockSTARTer2.** Click it to check for updates and install them. A `•` in front means there is an update. A `✓` means one is installed already, and clicking it restarts DockSTARTer2 with it.
 7. **The version of the app templates**, which works the same way.
 8. **The title bar icons**: `[?]` opens help and `[×]` closes the screen. Screens with settings also have `[↺]`, which undoes the changes you haven't saved.
@@ -68,7 +68,7 @@ This updates DockSTARTer2 and the app templates, like `ds2 -u`.
 
 ## Right-Click Menus
 
-Right-click something, or press `F3`, to see what you can do with it. That works for apps, variables, menu items and text boxes, and for everything in the status bar, such as the DS icon.
+Right-click something, or press `F3`, to see what you can do with it. That works for apps, variables, menu items and text boxes, and for everything in the status bar, such as the Options icon.
 
 [![The right-click menu of an app, with four numbered parts](../assets/guide_right_click.svg)](../assets/guide_right_click.svg)
 

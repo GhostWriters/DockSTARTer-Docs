@@ -1,5 +1,5 @@
-# callout left "Options | menu" <image>
-# callout right "Its right-click | menu" DockSTARTer2.*\[×\] (┃) ... Help +(┃)
+# callout left "Options | icon" <image>
+# callout right "Options icon's | right-click menu" DockSTARTer2.*\[×\] (┃) ... Help +(┃)
 # callout top "Computer name" (\S+) +<image>
 # callout left "Session | flags" \|\|
 # callout top "dockstarter.com" <image>.*?\s(<image>)

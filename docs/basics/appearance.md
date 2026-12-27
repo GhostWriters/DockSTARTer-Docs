@@ -1,6 +1,6 @@
 # Appearance
 
-You can change DockSTARTer2's theme, its colors and how its menus are drawn. Open **Options** and then **Appearance**, pick it from the [DS icon's right-click menu](menus.md#the-screen), or run `ds2 -M appearance`.
+You can change DockSTARTer2's theme, its colors and how its menus are drawn. Open **Options** and then **Appearance**, pick it from the [Options icon's right-click menu](menus.md#the-screen), or run `ds2 -M appearance`.
 
 [![The appearance settings, with ten numbered parts](../assets/guide_appearance.svg)](../assets/guide_appearance.svg)
 
@@ -60,7 +60,7 @@ Use `none` in place of the color to undo it.
 | --- | --- |
 | Borders, Large Buttons, Large Title Bars | Turning these off makes everything take less room, for a small window |
 | Line Characters | Turn this off if lines and arrows show up as odd characters |
-| Logo | Shows the name in the status bar as a picture, if your terminal can, or as text |
+| Logo | Shows the name and the Options icon in the status bar as pictures, if your terminal can, or as text |
 | Status Bar Size | How many rows the status bar has: one, two or three |
 | Shadows, Shadow Level, Border Color | How the menus stand out from the background |
 | Scrollbars, Spinners | Whether these are shown |

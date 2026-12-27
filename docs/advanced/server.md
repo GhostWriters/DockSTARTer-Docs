@@ -8,7 +8,7 @@ You don't need this if you already log in to your server over SSH. Running `ds2`
 
 **Set a password first.** Until you do, everyone on your network can open the menus.
 
-Open **Options** and then **Server**, pick it from the [DS icon's right-click menu](../basics/menus.md#the-screen), or run `ds2 -M server`.
+Open **Options** and then **Server**, pick it from the [Options icon's right-click menu](../basics/menus.md#the-screen), or run `ds2 -M server`.
 
 [![The server settings, with four numbered parts](../assets/guide_server.svg)](../assets/guide_server.svg)
 
