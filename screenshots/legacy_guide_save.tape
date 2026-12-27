@@ -29,13 +29,14 @@ Sleep 1s
 # Edit, the second button
 Right@200ms 2
 Enter
+Wait+Screen /Current Value:/
 Sleep 700ms
 End
 Backspace@100ms 2
 Type "1'"
 Sleep 500ms
 Enter
-Wait+Screen /Current Value: +'8081'/
+Wait+Screen /Current Value:? +'8081'/
 Sleep 1s
 # Done, the third button
 Right@200ms 3
