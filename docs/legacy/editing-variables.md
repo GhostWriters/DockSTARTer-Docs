@@ -9,8 +9,6 @@ Your settings are variables in text files in `~/.config/compose`:
 
 To change them, open **Configuration**, and then **Edit Global Variables** or **Configure Applications**.
 
-> Note: Use a terminal window that is at least 40 rows high. In one with fewer than 30, there's no room for the values, and you only see the buttons below them.
-
 ## In Short
 
 To change a value, starting from the list of variables:
@@ -49,6 +47,8 @@ When you're done with your variables, choose **Start All Applications** in the *
 5. **Select** copies the row you're on to **Current Value**. It doesn't save it.
 6. **Edit** lets you type in the row you're on.
 7. **Done** asks whether to save, and leaves.
+
+> Note: In a small terminal window, this screen leaves out some of the text at the top. With fewer than about 30 rows, each value is on one line, and **Edit** opens a box to type in.
 
 So there are two ways to set a value:
 
