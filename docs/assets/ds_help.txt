@@ -36,7 +36,7 @@ CLI Commands:
 	Run docker compose commands. If no command is given, it does an 'update'.
 	The 'update' command is the same as a 'pull' followed by an 'up'
 -c --compose < generate | merge >
-	Generates the 'docker-compose.yml file
+	Generates the 'docker-compose.yml' file
 --config-display-engine < dialog | whiptail >
 	Select the display engine used for the TUI.
 --config-pm <package manager>
@@ -177,7 +177,7 @@ CLI Commands:
 	Update DockSTARTer-Templates to the latest commits from the current branch
 --update-templates <TemplateRef>
 	Update DockSTARTer-Templates to the specified branch, tag, or commit
--u --uninstall
+--uninstall
 	Uninstall DockSTARTer
 -V --version
 	Display version information
