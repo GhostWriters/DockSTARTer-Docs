@@ -9,7 +9,8 @@
 [![GitHub license](https://img.shields.io/github/license/GhostWriters/DockSTARTer.svg?style=flat-square&color=607D8B&logo=github&logoColor=white)](https://github.com/GhostWriters/DockSTARTer/blob/main/LICENSE)
 [![GitHub Workflow Status](https://img.shields.io/github/actions/workflow/status/GhostWriters/DockSTARTer/tests.yml?style=flat-square&color=607D8B&logo=github&logoColor=white&branch=main)](https://github.com/GhostWriters/DockSTARTer/actions?query=workflow%3ARun%20Tests+branch%3Amain)
 
-These pages are about the original DockSTARTer, which you run with `ds`. The other pages of this site are about [DockSTARTer2](../README.md), which you run with `ds2`. To change over, see [Moving to DockSTARTer2](#moving-to-dockstarter2).
+!!! warning "Legacy DockSTARTer"
+    These pages are about the original DockSTARTer, which you run with `ds`. The other pages of this site are about [DockSTARTer2](../README.md), which you run with `ds2`. To change over, see [Moving to DockSTARTer2](#moving-to-dockstarter2).
 
 The main goal of DockSTARTer is to make it quick and easy to get up and running with Docker.
 

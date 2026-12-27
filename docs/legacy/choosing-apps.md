@@ -1,6 +1,7 @@
 # Choosing Apps in Legacy DockSTARTer
 
-> Note: This page is about the original DockSTARTer, which you run with `ds`. For DockSTARTer2, see [Choosing Apps](../basics/choosing-apps.md).
+!!! warning "Legacy DockSTARTer"
+    This page is about the original DockSTARTer, which you run with `ds`. For DockSTARTer2, see [Choosing Apps](../basics/choosing-apps.md).
 
 Open **Configuration** and then **Select Applications**, or run `ds -S`. The list has every app that DockSTARTer comes with, and your own [user templates](../advanced/user-templates.md).
 

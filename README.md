@@ -13,6 +13,8 @@ The main goal of DockSTARTer2 is to make it quick and easy to get up and running
 
 You may choose to rely on DockSTARTer2 for various changes to your Docker system or use DockSTARTer2 as a stepping stone and learn to do more advanced configurations.
 
+Still using the original DockSTARTer, which you run with `ds`? See [Legacy DockSTARTer](https://dockstarter.com/legacy/).
+
 ![Main Menu](docs/assets/menu_main.png "Main Menu")
 
 ![App Select](docs/assets/menu_app_select.png "App Select")

@@ -2,9 +2,10 @@ nav:
   - Home: README.md
   - introduction.md
   - docker.md
-  - Legacy DockSTARTer: legacy
   - Basics: basics
   - Images: images
   - Advanced: advanced
   - apps
   - Overrides: overrides
+  # Keep this one last: stylesheets/extra.css draws a line above the last one.
+  - Legacy DockSTARTer: legacy

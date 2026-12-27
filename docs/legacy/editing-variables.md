@@ -1,6 +1,7 @@
 # Editing Variables in Legacy DockSTARTer
 
-> Note: This page is about the original DockSTARTer, which you run with `ds`. For DockSTARTer2, see [Editing Variables](../basics/editing-variables.md).
+!!! warning "Legacy DockSTARTer"
+    This page is about the original DockSTARTer, which you run with `ds`. For DockSTARTer2, see [Editing Variables](../basics/editing-variables.md).
 
 Your settings are variables in text files in `~/.config/compose`:
 

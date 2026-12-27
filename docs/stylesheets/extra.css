@@ -27,3 +27,20 @@
   width: auto;
   height: 1.8rem;
 }
+
+/* Legacy DockSTARTer, the last item of the menu: a line above it, and amber for the current page, like the box on those pages. */
+.md-nav--primary > .md-nav__list > .md-nav__item:last-child {
+  --md-accent-fg-color: #a64b00;
+  --md-accent-fg-color--transparent: #a64b001a;
+  --md-typeset-a-color: #a64b00;
+
+  padding-top: 0.4rem;
+  margin-top: 0.2rem;
+  border-top: 0.05rem solid var(--md-default-fg-color--lightest);
+}
+
+[data-md-color-scheme="slate"] .md-nav--primary > .md-nav__list > .md-nav__item:last-child {
+  --md-accent-fg-color: #ffb74d;
+  --md-accent-fg-color--transparent: #ffb74d1a;
+  --md-typeset-a-color: #ffb74d;
+}
