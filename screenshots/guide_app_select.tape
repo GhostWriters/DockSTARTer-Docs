@@ -2,7 +2,7 @@
 # callout left "Turn on" \[ \] +(\[ \]) .*Adminer
 # callout left "Instances" (▸) +AirdcPP
 # callout left "Its page" AirsonicAdvanced
-# callout right "Reset, help, | close" \[↺\] \[\?\] \[×\]
+# callout right "Reset, help, | close" \[↺\] ... \[×\]
 # callout bottom "Save the changes" Apply
 # callout bottom "Undo the changes" Reset
 Output out/guide_app_select.txt

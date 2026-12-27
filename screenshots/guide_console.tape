@@ -1,7 +1,7 @@
-# callout right "Open, close" v Console v
-# callout right "Resize" \[▲\]─?━?\[▼\]
-# callout right "What it | answered" (Dozzle is \w+)
-# callout bottom "Type a command" --list-enabled
+# callout left "Open, close" v Console v
+# callout right "Resize" \[▲\] ... \[▼\]
+# callout left "What it | answered" Dozzle is \w+
+# callout left "Type a | command" > --list-enabled
 Output out/guide_console.txt
 Source settings.tape
 Set Columns 100

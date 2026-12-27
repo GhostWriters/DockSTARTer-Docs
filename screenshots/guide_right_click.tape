@@ -1,6 +1,6 @@
-# callout right "What a click | does" ❮(Add Adguard)❯
-# callout right "More for | this app" Open Docs Page
-# callout right "Copy and | paste" Clipboard
+# callout right "What a click | does" ❮Add Adguard❯
+# callout right "More for | this app" Rename Instance ... Copy Link
+# callout right "Copy and | paste" Clipboard +▸
 # callout right "Help on | this app" Help
 Output out/guide_right_click.txt
 Source settings.tape

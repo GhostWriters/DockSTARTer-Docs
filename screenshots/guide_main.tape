@@ -1,10 +1,11 @@
-# callout top "Options menu" <image>
-# callout top "Session flags" (\|\|)
+# callout left "Options | menu" <image>
+# callout top "Computer name" <image> +(\S+)
+# callout left "Session | flags" \|\|
 # callout top "dockstarter.com" <image>.*?\s(<image>)
 # callout right "Update | DockSTARTer2" A:\[[^]]+\]
 # callout right "Update the | app templates" T:\[[^]]+\]
-# callout right "Help, close" \[\?\] \[×\]
-# callout right "A menu item" ❮(Configuration❯.*applications)
+# callout right "Help, close" \[\?\] ... \[×\]
+# callout left "A menu | item" ❮Configuration❯
 # callout right "What the | item does" Configure applications and services
 # callout bottom "Show the log" \^ Log \^
 Output out/guide_main.txt

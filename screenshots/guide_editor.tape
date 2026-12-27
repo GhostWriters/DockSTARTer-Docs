@@ -1,9 +1,9 @@
-# callout left "A tab | per file" \.env\.app\.dozzle
+# callout left "A tab | per file" ▸\.env◂ ... \.env\.app\.dozzle
 # callout left "Marks | a change" (~) *❮
-# callout right "Refresh, | help, close" \[↺\] \[\?\] \[×\]
-# callout right "Layout, | maximize" \[▤\]─?━?\[□\]
+# callout right "Refresh, | help, close" \[↺\] ... \[×\]
+# callout right "Layout, | maximize" \[▤\] ... \[□\]
 # callout right "Close | this file" \[×\].*(\[×\])
-# callout bottom "Insert or | overwrite" INS
+# callout left "Insert or | overwrite" INS
 # callout bottom "Save the | changes" Save
 # callout bottom "Tidy up | the files" Refresh
 Output out/guide_editor.txt

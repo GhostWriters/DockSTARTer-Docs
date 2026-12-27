@@ -1,14 +1,13 @@
-# callout top "Find" (\[ \] Find)
-# callout top "For the terminal, SSH or web" (\[ \] Connections)
-# callout top "For menus or output" (\[ \] Elements)
+# callout top "Find" \[ \] Find
+# callout top "Use the options | it suggests" \[✓\] Load Defaults
+# callout top "For the terminal, | SSH or web" \[ \] Connections
+# callout top "For menus | or output" \[ \] Elements
 # callout left "To tints | and colors" Theme◂ ┣(▸)
-# callout left "A theme" ❮ (\(•\) DockSTARTer) ❯
-# callout left "Filters" (Variant \(All\)▼)
-# callout left "Options" (\[✓\] Borders)
-# callout right "Use the options | it suggests" (\[✓\] Load Defaults)
-# callout right "Layout of | these lists" (\[▥\]─?━?\[▤\])
-# callout right "How it | will look" (Preview: DockSTARTer)
-# callout bottom "Save the changes" Apply
+# callout left "A theme" ❮ \(•\) DockSTARTer ❯
+# callout left "Filters" Variant \(All\)▼ ... Source \(All\)▼
+# callout left "Options" \[✓\] Borders ... Dialog Title
+# callout right "How it | will look" Preview: DockSTARTer .*╮ ... (?<=╯ )╰─+╯
+# callout left "Save the | changes" Apply
 Output out/guide_appearance.txt
 Source settings.tape
 Set Columns 120

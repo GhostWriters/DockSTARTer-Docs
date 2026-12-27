@@ -2,19 +2,18 @@
 
 You can change DockSTARTer2's theme, its colors and how its menus are drawn. Open **Options** and then **Appearance**, or run `ds2 -M appearance`.
 
-[![The appearance settings, with eleven numbered parts](../assets/guide_appearance.svg)](../assets/guide_appearance.svg)
+[![The appearance settings, with ten numbered parts](../assets/guide_appearance.svg)](../assets/guide_appearance.svg)
 
 1. **Find** shows only the themes with the words you type.
-2. **Connections** shows a tab for each way to open DockSTARTer2: in a terminal, [over SSH and in a browser](../advanced/server.md). Each has its own settings.
-3. **Elements** shows a tab for the menus, for the output of commands inside the menus, and for commands you run outside of them. Each can have its own [tint](#tints).
-4. **The arrow** goes on to the **Tint** and **Overrides** lists. In a wider window, they have tabs here.
-5. **The themes.** Click one to try it: the preview shows it right away.
-6. **Filters** narrow the list, for example to dark themes, or to your own.
-7. **Options** change how the menus are drawn. See [Options](#options).
-8. **Load Defaults** has a theme also set the options that go with it, such as borders and shadows. Turn it off to keep yours.
-9. **The layout** of the lists: side by side, or stacked.
-10. **The preview** shows how it will look.
-11. **Apply** saves your changes.
+2. **Load Defaults** has a theme also set the options that go with it, such as borders and shadows. Turn it off to keep yours.
+3. **Connections** shows a tab for each way to open DockSTARTer2: in a terminal, [over SSH and in a browser](../advanced/server.md). Each has its own settings.
+4. **Elements** shows a tab for the menus, for the output of commands inside the menus, and for commands you run outside of them. Each can have its own [tint](#tints).
+5. **The arrow** goes on to the **Tint** and **Overrides** lists. In a wider window, they have tabs here. If there's enough room, `[▥]` and `[▤]` show all three lists at once, side by side or stacked.
+6. **The themes.** Click one to try it: the preview shows it right away.
+7. **Filters** narrow the list, for example to dark themes, or to your own.
+8. **Options** change how the menus are drawn. See [Options](#options).
+9. **The preview** shows how it will look.
+10. **Apply** saves your changes.
 
 If your terminal window is too small for the preview, press `Alt+Page Down` to show it and `Alt+Page Up` to go back.
 

@@ -1,8 +1,8 @@
-# callout left "Fold" (▾)
-# callout left "Marks | changes" (\+E)
-# callout right "An instance" (\[✓\] +\[✓\] +Radarr__4K)
+# callout left "Fold" (▾) +Radarr
+# callout left "Marks | changes" \+E
+# callout right "An instance" \[✓\] +\[✓\] +Radarr__4K
 # callout right "Add one more" \+ Add instance…
-# callout bottom "Save the changes" Apply
+# callout left "Save the | changes" Apply
 Output out/guide_instances.txt
 Source settings.tape
 Set Columns 92

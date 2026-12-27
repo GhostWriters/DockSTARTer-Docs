@@ -13,7 +13,7 @@ Open **Options** and then **Server**, or run `ds2 -M server`.
 [![The server settings, with four numbered parts](../assets/guide_server.svg)](../assets/guide_server.svg)
 
 1. **SSH Port** and **Web Port** are where the server listens. Set one to `0` if you don't want it.
-2. **Auth Mode** is how people log in. See [Who Can Connect](#who-can-connect).
+2. **Auth Mode**, **Password** and **Authorized Keys File** set how people log in. See [Who Can Connect](#who-can-connect).
 3. **Live Status** shows whether the server is running, and who is connected. Press `Space` on a session to disconnect it.
 4. **Apply** saves the settings. If the server is running, it uses them after you restart it.
 
