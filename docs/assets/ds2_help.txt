@@ -1,4 +1,4 @@
-DockSTARTer2 [v2.20261227.1]
+DockSTARTer2 [v2.20261227.2]
 DockSTARTer-Templates [v1.20261227.1]
 Docker Compose SDK [v5.8.1]
 
@@ -100,11 +100,11 @@ CLI Commands:
 --show-config
 	Shows the current configuration options
 --config-folder [<path>]
-	Sets the folder where application variables are stored; no argument
-	shows it.
+	Sets the folder that the apps' settings folder, 'appdata', is in by
+	default. Nothing is moved there; no argument shows it.
 --config-compose-folder [<path>]
-	Sets the folder where the docker-compose.yml file is stored; no argument
-	shows it.
+	Sets the folder with the '.env' and 'docker-compose.yml' files. Nothing
+	is moved there; no argument shows it.
 --config-panel <log|console|none> [<local|ssh|web|all|a,b,c>]
 	Sets which panel shows below the menus (see -T for connection types).
 --config-web-ancestors [<site> ...|none]
