@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="-124 -10 1064 841" width="900" height="711" role="img" aria-label="1: Type a value; 2: Or pick one; 3: Use this value; 4: Back to the saved value">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-124 -10 1064 841" width="900" height="711" role="img" aria-label="1: Type a value; 2: Or pick one; 3: Trial hint; 4: Back to the saved value">
 <style>
 text{font:20px Helvetica,Arial,'Liberation Sans',sans-serif;fill:#fff}
 .number{font-weight:bold;font-size:17px;fill:#000;text-anchor:middle}
@@ -22,11 +22,11 @@ text{font:20px Helvetica,Arial,'Liberation Sans',sans-serif;fill:#fff}
 <text x="-47.0" y="488.4" text-anchor="end">Or pick</text>
 <text x="-47.0" y="512.4" text-anchor="end">one</text>
 </g>
-<g><title>Use this value</title>
+<g><title>Trial hint</title>
 <g class="edge"><path d="M134.9 792.7L134.9 753.0L134.9 627.2"/><circle class="dot" cx="134.9" cy="627.2" r="4.5"/></g><g class="mark"><path d="M134.9 792.7L134.9 753.0L134.9 627.2"/><circle class="dot" cx="134.9" cy="627.2" r="4.5"/></g>
 <circle cx="134.9" cy="792.7" r="13" fill="#ff9f1a"/>
 <text class="number" x="134.9" y="798.7">3</text>
-<text x="155.9" y="799.7" text-anchor="start">Use this value</text>
+<text x="155.9" y="799.7" text-anchor="start">Trial hint</text>
 </g>
 <g><title>Back to the saved value</title>
 <g class="edge"><path d="M342.5 792.7L342.5 753.0L342.5 627.2"/><circle class="dot" cx="342.5" cy="627.2" r="4.5"/></g><g class="mark"><path d="M342.5 792.7L342.5 753.0L342.5 627.2"/><circle class="dot" cx="342.5" cy="627.2" r="4.5"/></g>
