@@ -1,6 +1,6 @@
 # Appearance
 
-You can change DockSTARTer2's theme, its colors and how its menus are drawn. Open **Options** and then **Appearance**, or run `ds2 -M appearance`.
+You can change DockSTARTer2's theme, its colors and how its menus are drawn. Open **Options** and then **Appearance**, pick it from the [DS icon's right-click menu](menus.md#the-screen), or run `ds2 -M appearance`.
 
 [![The appearance settings, with ten numbered parts](../assets/guide_appearance.svg)](../assets/guide_appearance.svg)
 

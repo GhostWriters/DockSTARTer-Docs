@@ -7,7 +7,7 @@
 [![GitHub contributors](https://img.shields.io/github/contributors/GhostWriters/DockSTARTer2.svg?style=flat-square&color=607D8B&logo=github&logoColor=white)](https://github.com/GhostWriters/DockSTARTer2/graphs/contributors)
 [![GitHub last commit main](https://img.shields.io/github/last-commit/GhostWriters/DockSTARTer2/main.svg?style=flat-square&color=607D8B&logo=github&logoColor=white&label=code%20committed)](https://github.com/GhostWriters/DockSTARTer2/commits/main)
 [![GitHub license](https://img.shields.io/github/license/GhostWriters/DockSTARTer2.svg?style=flat-square&color=607D8B&logo=github&logoColor=white)](https://github.com/GhostWriters/DockSTARTer2/blob/main/LICENSE)
-[![GitHub Workflow Status](https://img.shields.io/github/actions/workflow/status/GhostWriters/DockSTARTer2/test.yml?style=flat-square&color=607D8B&logo=github&logoColor=white&branch=main)](https://github.com/GhostWriters/DockSTARTer2/actions?query=workflow%3ARun%20Tests+branch%3Amain)
+[![GitHub Workflow Status](https://img.shields.io/github/actions/workflow/status/GhostWriters/DockSTARTer2/test.yml?style=flat-square&color=607D8B&logo=github&logoColor=white&branch=main)](https://github.com/GhostWriters/DockSTARTer2/actions?query=workflow%3ATest+branch%3Amain)
 
 The main goal of DockSTARTer2 is to make it quick and easy to get up and running with Docker.
 
@@ -157,7 +157,7 @@ Below are the commands for various systems to install curl and Docker:
   sudo systemctl enable --now docker
   ```
 
-- MacOS Systems ([Homebrew](https://brew.sh))
+- macOS Systems ([Homebrew](https://brew.sh))
 
   ```bash
   brew update
@@ -186,11 +186,11 @@ sh -c "$(curl -fsSL https://getv2.dockstarter.com)"
 sudo reboot
 ```
 
-- Additional Steps for MacOS:
-  - Run Docker at start up:
-    - In docker desktop (Docker.app) open settings and ensure "Start Docker Desktop when you sign in to your computer" is enabled in the General heading. This step is required to start docker automatically after a restart and allow DockSTARTer to communicate with the docker daemon.
+- Additional Steps for macOS:
+  - Run Docker at startup:
+    - In Docker Desktop (Docker.app) open settings and ensure "Start Docker Desktop when you sign in to your computer" is enabled in the General heading. This step is required to start Docker automatically after a restart and allow DockSTARTer2 to communicate with the Docker daemon.
   - Approve Docker keychain permissions:
-    - At least once after installing DockSTARTer2 open the terminal.app from the MacOS desktop and run the DockSTARTer2 command `ds2`. A keychain access dialog will pop up. Type your MacOS login password into the dialog and click on "Always Allow".
+    - At least once after installing DockSTARTer2 open the terminal.app from the macOS desktop and run the DockSTARTer2 command `ds2`. A keychain access dialog will pop up. Type your macOS login password into the dialog and click on "Always Allow".
 
 ### Running DockSTARTer2
 
@@ -214,14 +214,14 @@ Additional information can be found on our [Support Page](https://dockstarter.co
 
 ## Contributing
 
-Want to help develop DockSTARTer? Check out our [contributing guidelines](https://github.com/GhostWriters/DockSTARTer2/blob/main/.github/CONTRIBUTING.md) and [code of conduct](https://github.com/GhostWriters/DockSTARTer2/blob/main/.github/CODE_OF_CONDUCT.md).
+Want to help develop DockSTARTer2? Check out our [contributing guidelines](https://github.com/GhostWriters/DockSTARTer2/blob/main/.github/CONTRIBUTING.md) and [code of conduct](https://github.com/GhostWriters/DockSTARTer2/blob/main/.github/CODE_OF_CONDUCT.md).
 
 ### Contributors
 
-[![GitHub contributors](https://img.shields.io/github/contributors/GhostWriters/DockSTARTer.svg?style=flat-square&color=607D8B)](https://github.com/GhostWriters/DockSTARTer2/graphs/contributors)
+[![GitHub contributors](https://img.shields.io/github/contributors/GhostWriters/DockSTARTer2.svg?style=flat-square&color=607D8B)](https://github.com/GhostWriters/DockSTARTer2/graphs/contributors)
 
 This project exists thanks to all the people who contribute.
-[![GitHub contributors](https://opencollective.com/DockSTARTer/contributors.svg?button=false)](https://GitHub.com/GhostWriters/DockSTARTer/graphs/contributors)
+[![GitHub contributors](https://opencollective.com/DockSTARTer/contributors.svg?button=false)](https://github.com/GhostWriters/DockSTARTer2/graphs/contributors)
 
 ## Supporters
 

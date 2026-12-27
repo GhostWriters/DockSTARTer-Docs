@@ -4,18 +4,19 @@ Run `ds2` by itself to open the menus. Everything in them works with the keyboar
 
 ## The Screen
 
-[![The main menu, with ten numbered parts](../assets/guide_main.svg)](../assets/guide_main.svg)
+[![The main menu and the DS icon's right-click menu, with eleven numbered parts](../assets/guide_main.svg)](../assets/guide_main.svg)
 
-1. **The DS icon** opens the [Options](#options) menu from any screen. Click it again to go back.
-2. **The name of the computer** (its hostname) that DockSTARTer2 is running on, so you can tell sessions on different computers apart.
-3. **The session flags** change how commands run until you exit. See [Session Flags](#session-flags).
-4. **The logo** opens this site.
-5. **The version of DockSTARTer2.** Click it to check for updates and install them. A `•` in front means there is an update. A `✓` means one is installed already, and clicking it restarts DockSTARTer2 with it.
-6. **The version of the app templates**, which works the same way.
-7. **The title bar icons**: `[?]` opens help and `[×]` closes the screen. Screens with settings also have `[↺]`, which undoes the changes you haven't saved.
-8. **A menu item.** Click it, or move to it with the arrow keys and press `Enter`.
-9. **What the item does.** This line always describes what you're on.
-10. **The log.** Click it to see what DockSTARTer2 is doing. See [The Log and the Console](#the-log-and-the-console).
+1. **The DS icon** opens the [Options](#options) menu from any screen. On a screen that you opened from there, another click takes you back to where you were.
+2. **Its right-click menu**, which is open in the picture, goes straight to one of those screens, or changes the [session flags](#session-flags).
+3. **The name of the computer** (its hostname) that DockSTARTer2 is running on, so you can tell sessions on different computers apart.
+4. **The session flags** change how commands run until you exit. See [Session Flags](#session-flags).
+5. **The logo** opens this site.
+6. **The version of DockSTARTer2.** Click it to check for updates and install them. A `•` in front means there is an update. A `✓` means one is installed already, and clicking it restarts DockSTARTer2 with it.
+7. **The version of the app templates**, which works the same way.
+8. **The title bar icons**: `[?]` opens help and `[×]` closes the screen. Screens with settings also have `[↺]`, which undoes the changes you haven't saved.
+9. **A menu item.** Click it, or move to it with the arrow keys and press `Enter`.
+10. **What the item does.** This line always describes what you're on.
+11. **The log.** Click it to see what DockSTARTer2 is doing. See [The Log and the Console](#the-log-and-the-console).
 
 > Note: Click a picture on this site to see it in full size.
 
@@ -43,7 +44,7 @@ This updates DockSTARTer2 and the app templates, like `ds2 -u`.
 | --- | --- |
 | Appearance | Changes the theme, the colors and how the menus look. See [Appearance](appearance.md) |
 | Server | Lets you open the menus from another computer, over SSH or in a browser. See [SSH and Web Server](../advanced/server.md) |
-| Current Session | Changes the [session flags](#session-flags) |
+| Flags | Changes the [session flags](#session-flags) |
 
 ## Keys
 
@@ -51,14 +52,14 @@ This updates DockSTARTer2 and the app templates, like `ds2 -u`.
 | --- | --- |
 | `↑` `↓` `Page Up` `Page Down` `Home` `End` | Move in a list |
 | A letter | Goes to the next item that starts with it |
-| `←` `→` | Move between the buttons |
+| `←` `→` | Move between the buttons, or along the status bar |
 | `Enter` | Presses the highlighted button |
 | `Space` | Ticks an item, or changes a setting |
 | `Alt+←` `Alt+→` | Move between columns or tabs |
 | `Tab` | Goes to the next part of the screen, `Shift+Tab` to the previous one |
 | `Esc` | Goes back |
 | `F1` or `?` | Opens help |
-| `F3` | Opens the right-click menu |
+| `F3` | Opens the right-click menu of what you're on |
 | `F9` | Goes to the icons in the title bar |
 | `F10` | Opens and closes the log |
 | `Alt+N` `Alt+P` | Move between the menu, the log and the status bar at the top |
@@ -67,7 +68,7 @@ This updates DockSTARTer2 and the app templates, like `ds2 -u`.
 
 ## Right-Click Menus
 
-Right-click something, or press `F3`, to see what you can do with it.
+Right-click something, or press `F3`, to see what you can do with it. That works for apps, variables, menu items and text boxes, and for everything in the status bar, such as the DS icon.
 
 [![The right-click menu of an app, with four numbered parts](../assets/guide_right_click.svg)](../assets/guide_right_click.svg)
 
@@ -102,7 +103,7 @@ The System Console can only be turned on in Appearance. In a session [over SSH o
 
 ## Session Flags
 
-Click the `||` in the status bar, or open **Options** and then **Current Session**. The flags only last until you exit, and they are the same as these on the command line:
+Click the `||` in the status bar, or open **Options** and then **Flags**. To change just one, right-click the `||`. The flags only last until you exit, and they are the same as these on the command line:
 
 | Flag | On the command line | What it does |
 | --- | --- | --- |

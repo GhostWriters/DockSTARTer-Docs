@@ -121,7 +121,7 @@ Below are the commands for various systems to install Docker:
   sudo systemctl enable --now docker
   ```
 
-- MacOS Systems ([Homebrew](https://brew.sh))
+- macOS Systems ([Homebrew](https://brew.sh))
 
   ```bash
   brew update
@@ -139,8 +139,8 @@ Below are the commands for various systems to install Docker:
   brew install docker
   ```
 
-  Additional Steps for MacOS:
-  - Run Docker at start up:
-    - In docker desktop (Docker.app) open settings and ensure "Start Docker Desktop when you sign in to your computer" is enabled in the General heading. This step is required to start docker automatically after a restart and allow DockSTARTer to communicate with the docker daemon.
+  Additional Steps for macOS:
+  - Run Docker at startup:
+    - In Docker Desktop (Docker.app) open settings and ensure "Start Docker Desktop when you sign in to your computer" is enabled in the General heading. This step is required to start Docker automatically after a restart and allow DockSTARTer2 to communicate with the Docker daemon.
   - Approve Docker keychain permissions:
-    - At least once after installing DockSTARTer2 open the terminal.app from the MacOS desktop and run the DockSTARTer2 command `ds2`. A keychain access dialog will pop up. Type your MacOS login password into the dialog and click on "Always Allow".
+    - At least once after installing DockSTARTer2 open the terminal.app from the macOS desktop and run the DockSTARTer2 command `ds2`. A keychain access dialog will pop up. Type your macOS login password into the dialog and click on "Always Allow".
