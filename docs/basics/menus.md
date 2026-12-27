@@ -4,19 +4,18 @@ Run `ds2` by itself to open the menus. Everything in them works with the keyboar
 
 ## The Screen
 
-[![The main menu, with nine numbered parts](../assets/guide_main.svg)](../assets/guide_main.svg)
+[![The main menu, with ten numbered parts](../assets/guide_main.svg)](../assets/guide_main.svg)
 
 1. **The DS icon** opens the [Options](#options) menu from any screen. Click it again to go back.
-2. **The session flags** change how commands run until you exit. See [Session Flags](#session-flags).
-3. **The logo** opens this site.
-4. **The version of DockSTARTer2.** Click it to check for updates and install them. A `•` in front means there is an update. A `✓` means one is installed already, and clicking it restarts DockSTARTer2 with it.
-5. **The version of the app templates**, which works the same way.
-6. **The title bar icons**: `[?]` opens help and `[×]` closes the screen. Screens with settings also have `[↺]`, which undoes the changes you haven't saved.
-7. **A menu item.** Click it, or move to it with the arrow keys and press `Enter`.
-8. **What the item does.** This line always describes what you're on.
-9. **The log.** Click it to see what DockSTARTer2 is doing. See [The Log and the Console](#the-log-and-the-console).
-
-The name next to the DS icon is the computer that DockSTARTer2 is running on, so you can tell sessions on different computers apart.
+2. **The name of the computer** (its hostname) that DockSTARTer2 is running on, so you can tell sessions on different computers apart.
+3. **The session flags** change how commands run until you exit. See [Session Flags](#session-flags).
+4. **The logo** opens this site.
+5. **The version of DockSTARTer2.** Click it to check for updates and install them. A `•` in front means there is an update. A `✓` means one is installed already, and clicking it restarts DockSTARTer2 with it.
+6. **The version of the app templates**, which works the same way.
+7. **The title bar icons**: `[?]` opens help and `[×]` closes the screen. Screens with settings also have `[↺]`, which undoes the changes you haven't saved.
+8. **A menu item.** Click it, or move to it with the arrow keys and press `Enter`.
+9. **What the item does.** This line always describes what you're on.
+10. **The log.** Click it to see what DockSTARTer2 is doing. See [The Log and the Console](#the-log-and-the-console).
 
 > Note: Click a picture on this site to see it in full size.
 

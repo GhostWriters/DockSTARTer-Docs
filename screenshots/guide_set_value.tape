@@ -1,5 +1,5 @@
-# callout right "Type a value" > (\S+)
-# callout right "Or pick one" Home Folder +\S+
+# callout left "Type a | value" > \S+
+# callout left "Or pick | one" Original Value +" ... Mount Folder
 # callout bottom "Use this value" Done
 # callout bottom "Back to the | saved value" Reset
 Output out/guide_set_value.txt

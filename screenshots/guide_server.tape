@@ -1,7 +1,7 @@
-# callout right "Port 0 turns | it off" SSH Port +\S+
-# callout right "Who can | connect" Auth Mode.*▼
-# callout right "Who is | connected" Sessions +\S+
-# callout bottom "Save the changes" Apply
+# callout left "Port 0 turns | it off" ❮ SSH Port ... Web Port
+# callout left "Who can | connect" Auth Mode ... Authorized Keys File
+# callout left "Who is | connected" Server  +\S ... Sessions
+# callout left "Save the | changes" Apply
 Output out/guide_server.txt
 Source settings.tape
 Set Columns 84

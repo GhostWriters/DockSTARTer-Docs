@@ -1,7 +1,7 @@
-# callout right "Type a name" > DOZZLE__
-# callout right "Or start | from one" Environment +\S+
-# callout right "Usual ones | it lacks" Stock Variables
-# callout bottom "Add it" Create
+# callout left "Type a | name" > DOZZLE__
+# callout left "Or start | from one" Generic ... Port
+# callout left "Usual ones | it lacks" Stock Variables
+# callout left "Add it" Create
 Output out/guide_add_variable.txt
 Source settings.tape
 Set Columns 90
