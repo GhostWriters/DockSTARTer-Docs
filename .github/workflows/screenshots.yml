@@ -1,16 +1,12 @@
 # Takes the docs screenshots and uploads them as the "screenshots" artifact.
 # DockSTARTer2's and DockSTARTer's release workflows call it before tagging,
-# with the release's build or commit; here it runs when the tapes change, on
-# the latest releases. With the screenshots, versions/ in the artifact holds
-# the versions each set shows, for screenshots/versions/.
+# with the release's build or commit; here screenshots-update.yml calls it after
+# a release and screenshots-branch.yml when a branch changes the tapes, on the
+# latest releases. With the screenshots, versions/ in the artifact holds the
+# versions each set shows, for screenshots/versions/.
 name: Screenshots
 
 on:
-  push:
-    paths:
-      - screenshots/**
-      - '!screenshots/versions/**'
-      - .github/workflows/screenshots.yml
   workflow_dispatch:
     inputs:
       set:
@@ -21,7 +17,7 @@ on:
   workflow_call:
     inputs:
       set:
-        description: Which screenshots to take (all, or one or more of ds2, guide, legacy and legacy_guide)
+        description: Which screenshots to take (all, or one or more of ds2, guide, legacy, legacy_guide and single tapes)
         type: string
         default: all
       tag:
@@ -68,18 +64,22 @@ jobs:
         run: |
           tapes="${SET:-all}"
           [[ ${tapes} != all ]] || tapes="ds2 guide legacy legacy_guide"
-          ds1=false ds2=false
-          for set in ${tapes}; do
-            case "${set}" in
-              ds2 | guide) ds2=true ;;
-              legacy | legacy_guide) ds1=true ;;
-              *) echo "Unknown set '${set}'" >&2; exit 1 ;;
+          ds1=false ds2=false sets=()
+          for name in ${tapes}; do
+            case "${name}" in
+              ds2 | guide | legacy | legacy_guide) sets+=("${name}") ;;
+              *) [[ -f screenshots/${name}.tape ]] || { echo "Unknown set or tape '${name}'" >&2; exit 1; } ;;
+            esac
+            case "${name}" in
+              legacy*) ds1=true ;;
+              *) ds2=true ;;
             esac
           done
           # A tag is for one app. With both, their latest releases are used.
           [[ ${ds1} != "${ds2}" ]] || TAG=""
           {
             echo "tapes=${tapes}"
+            echo "sets=${sets[*]}"
             echo "ds1=${ds1}"
             echo "ds2=${ds2}"
             echo "tag=${TAG}"
@@ -177,14 +177,15 @@ jobs:
 
       # <set>-app and <set>-templates, as the app's own --version reports them.
       - name: Record the versions
+        if: steps.set.outputs.sets != ''
         env:
           OUT_DIR: ${{ runner.temp }}/screenshots
-          TAPES: ${{ steps.set.outputs.tapes }}
+          SETS: ${{ steps.set.outputs.sets }}
         run: |
           set -euo pipefail
           mkdir -p "${OUT_DIR}/versions"
           version_of() { sed 's/\x1b\[[0-9;]*m//g; s/\r//g' <<< "$1" | sed -n -E "s/^$2 \[(v[^]]+)\].*/\1/p" | head -n1; }
-          for set in ${TAPES}; do
+          for set in ${SETS}; do
             case "${set}" in
               ds2 | guide) out=$(ds2 --version 2>&1) app=DockSTARTer2 ;;
               legacy | legacy_guide) out=$(env -u CI ds -V 2>&1) app=DockSTARTer ;;

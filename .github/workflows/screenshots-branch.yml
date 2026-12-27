@@ -1,0 +1,108 @@
+# Takes the screenshots of the tapes that a branch changes, with the latest
+# releases, and commits them to it, so that its pull request shows them. After
+# a new release, run it by hand on the branch to retake them.
+name: Branch Screenshots
+
+on:
+  push:
+    branches-ignore: [main]
+    paths:
+      - screenshots/**
+      - '!screenshots/versions/**'
+      - .github/workflows/screenshots.yml
+      - .github/workflows/screenshots-branch.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# A push that changes the tapes again starts over.
+concurrency:
+  group: screenshots-branch-${{ github.ref_name }}
+  cancel-in-progress: true
+
+jobs:
+  changed:
+    name: Find the Changed Tapes
+    if: github.repository == 'GhostWriters/DockSTARTer-Docs'
+    runs-on: ubuntu-latest
+    outputs:
+      set: ${{ steps.changed.outputs.set }}
+      commit: ${{ steps.changed.outputs.commit }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          sparse-checkout: screenshots
+
+      - name: Compare the branch with main
+        id: changed
+        run: |
+          set -euo pipefail
+          files=$(git diff --name-only --no-renames origin/main...)
+          changed() { grep -E -x "$1" <<< "${files}" || true; }
+          set="" commit=false
+          if [[ -n $(changed 'screenshots/(settings\.tape|callouts\.py|take\.sh)') ]]; then
+            set=all
+          else
+            # A screenshot that differs without its tape is left from a change
+            # that the branch took back.
+            for name in $(changed 'screenshots/.*\.tape|docs/assets/.*' | sed 's#.*/##; s/\.[^.]*$//' | sort -u); do
+              [[ ! -f screenshots/${name}.tape ]] || set+="${set:+ }${name}"
+            done
+          fi
+          if [[ -n ${set} ]]; then
+            commit=true
+          elif [[ -n $(changed '\.github/workflows/screenshots(-branch)?\.yml') ]]; then
+            # Only a trial of the workflows.
+            set=all
+          fi
+          echo "To take: ${set:-none}, to commit: ${commit}"
+          {
+            echo "set=${set}"
+            echo "commit=${commit}"
+          } >> "$GITHUB_OUTPUT"
+
+  take:
+    name: Take Screenshots
+    needs: [changed]
+    if: needs.changed.outputs.set != ''
+    uses: ./.github/workflows/screenshots.yml
+    with:
+      set: ${{ needs.changed.outputs.set }}
+
+  commit:
+    name: Commit to the Branch
+    needs: [changed, take]
+    if: needs.changed.outputs.commit == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      # With a token of its own, so that the checks run on the commit.
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.ref }}
+          token: ${{ secrets.SCREENSHOTS_PAT }}
+          path: repo
+
+      - name: Download the screenshots
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: screenshots
+          path: screenshots
+
+      - name: Commit the screenshots
+        working-directory: repo
+        run: |
+          set -euo pipefail
+          find ../screenshots -maxdepth 1 -type f -exec cp -t docs/assets {} +
+          if [[ -z $(git status --porcelain -- docs/assets) ]]; then
+            echo "No screenshots changed."
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- docs/assets
+          git commit -m "Take the changed screenshots"
+          git push -q origin HEAD
