@@ -6,7 +6,7 @@ Open **Configuration** and then **Select Applications**, or run `ds2 -S`. The li
 
 1. **Add.** Tick this to add the app and its variables to your `.env` files. Untick it to remove the app and its variables.
 2. **Enable.** Ticked, the app runs. Unticked, it stays added and keeps its settings, but it doesn't run.
-3. **Instances.** Click the arrow to run the same app more than once. See [Running an App Twice](#running-an-app-twice).
+3. **Instances.** Click the arrow to add more copies of the same app. See [Adding Instances of an App](#adding-instances-of-an-app).
 4. **The app's name.** Click it to open the app's page on this site.
 5. **Reset, help and close.**
 6. **Apply** saves your changes. Nothing changes before that.
@@ -22,9 +22,9 @@ Applying only changes your files. To start the apps, choose **Start All Applicat
 ds2 -c
 ```
 
-## Running an App Twice
+## Adding Instances of an App
 
-An instance is one more copy of an app, with its own container, settings and config folder. A second Radarr for 4K movies is a common one.
+An instance is another copy of an app, with its own container, settings and config folder. You can add as many as you like. For example, Radarr can have one for 4K movies and one for anime.
 
 [![The instances of Radarr, with five numbered parts](../assets/guide_instances.svg)](../assets/guide_instances.svg)
 
