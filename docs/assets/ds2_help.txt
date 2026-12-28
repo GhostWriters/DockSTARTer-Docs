@@ -1,4 +1,4 @@
-DockSTARTer2 [v2.20261228.0]
+DockSTARTer2 [v2.20261228.1]
 DockSTARTer-Templates [v1.20261228.1]
 Docker Compose SDK [v5.8.1]
 
