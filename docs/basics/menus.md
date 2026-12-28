@@ -42,7 +42,7 @@ This updates DockSTARTer2 and the app templates, like `ds2 -u`.
 
 | Item | What it does |
 | --- | --- |
-| Appearance | Changes the theme, the colors and how the menus look. See [Appearance](appearance.md) |
+| Appearance | Changes the theme, the colors and how the menus look. See [Themes and Appearance](appearance.md) |
 | Server | Lets you open the menus from another computer, over SSH or in a browser. See [SSH and Web Server](../advanced/server.md) |
 | Flags | Changes the [session flags](#session-flags) |
 
