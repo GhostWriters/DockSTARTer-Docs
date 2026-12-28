@@ -28,7 +28,7 @@
 
 ### Supported Operating Systems
 
-You must be running a [Supported Platform](https://docs.docker.com/install/#supported-platforms) or an operating system based on a supported platform. Platforms named below will link to documentation listing compatible versions.
+You must be running a [Supported Platform](https://docs.docker.com/engine/install/) or an operating system based on a supported platform. Platforms named below will link to documentation listing compatible versions.
 
 - [CentOS](https://docs.docker.com/install/linux/docker-ce/centos/#os-requirements)
 - [Debian](https://docs.docker.com/install/linux/docker-ce/debian/#os-requirements)

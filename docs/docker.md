@@ -1,146 +1,170 @@
 # Installing Docker
 
-Below are the commands for various systems to install Docker:
+DockSTARTer2 runs your apps with Docker, so Docker has to be there first. You don't need Docker Compose, because DockSTARTer2 has it built in.
 
-- APK Systems (Alpine)
+1. Run the commands for your system: [Alpine](#alpine), [Arch](#arch), [CentOS](#centos), [Debian](#debian), [Fedora](#fedora), [macOS](#macos), [Raspberry Pi OS](#raspberry-pi-os) or [Ubuntu](#ubuntu).
+2. On Linux, [add yourself to the docker group](#add-yourself-to-the-docker-group).
+3. [Install DockSTARTer2](README.md#one-time-setup-required).
 
-  ```bash
-  sudo apk add docker
-  sudo rc-update add docker boot
-  sudo service docker start
-  ```
+## Alpine
 
-- APT Systems ([Debian](https://docs.docker.com/install/linux/docker-ce/debian/#os-requirements))
+```bash
+sudo apk add curl docker
+sudo rc-update add docker default
+sudo service docker start
+```
 
-  Use Docker's convenience script (this also installs Docker Compose):
+## Arch
 
-  ```bash
-  sudo apt-get install curl
-  bash -c "$(curl -fsSL https://get.docker.com)"
-  ```
+This also works on Manjaro, EndeavourOS and other systems with `pacman`:
 
-  or install manually (this doesn't install Docker Compose):
+```bash
+sudo pacman -Syu curl docker
+sudo systemctl enable --now docker
+```
 
-  ```bash
-  sudo apt-get update
-  sudo apt-get install ca-certificates curl
-  sudo install -m 0755 -d /etc/apt/keyrings
-  sudo curl -fsSL https://download.docker.com/linux/debian/gpg -o /etc/apt/keyrings/docker.asc
-  sudo chmod a+r /etc/apt/keyrings/docker.asc
-  sudo tee /etc/apt/sources.list.d/docker.sources <<EOF
-  Types: deb
-  URIs: https://download.docker.com/linux/debian
-  Suites: $(. /etc/os-release && echo "$VERSION_CODENAME")
-  Components: stable
-  Architectures: $(dpkg --print-architecture)
-  Signed-By: /etc/apt/keyrings/docker.asc
-  EOF
-  sudo apt-get update
-  sudo apt-get install docker-ce docker-ce-cli containerd.io
-  ```
+## CentOS
 
-  > Raspbian requires a few extra commands, and isn't reliably covered by the manual apt repository method above -- use Docker's convenience script instead
+Docker supports [these versions of CentOS](https://docs.docker.com/engine/install/centos/#os-requirements).
 
-  ```bash
-  sudo apt-get update
-  sudo apt-get dist-upgrade
-  sudo apt-get install curl
-  bash -c "$(curl -fsSL https://get.docker.com)"
-  ```
+Use Docker's convenience script (this also installs Docker Compose):
 
-  > OpenMediaVault (OMV) requires [special instructions found here](https://dockstarter.com/advanced/openmediavault/)
+```bash
+sudo dnf install curl
+bash -c "$(curl -fsSL https://get.docker.com)"
+```
 
-- APT Systems ([Ubuntu](https://docs.docker.com/install/linux/docker-ce/ubuntu/#os-requirements))
+Or install it manually (this doesn't install Docker Compose):
 
-  Use Docker's convenience script (this also installs Docker Compose):
+```bash
+sudo dnf -y install dnf-plugins-core curl
+sudo dnf config-manager --add-repo https://download.docker.com/linux/centos/docker-ce.repo
+sudo dnf install docker-ce docker-ce-cli containerd.io
+sudo systemctl enable --now docker
+```
 
-  ```bash
-  sudo apt-get install curl
-  bash -c "$(curl -fsSL https://get.docker.com)"
-  ```
+## Debian
 
-  or install manually (this doesn't install Docker Compose):
+Docker supports [these versions of Debian](https://docs.docker.com/engine/install/debian/#os-requirements). OpenMediaVault, which is based on Debian, has [its own instructions](advanced/openmediavault.md).
 
-  ```bash
-  sudo apt-get update
-  sudo apt-get install ca-certificates curl
-  sudo install -m 0755 -d /etc/apt/keyrings
-  sudo curl -fsSL https://download.docker.com/linux/ubuntu/gpg -o /etc/apt/keyrings/docker.asc
-  sudo chmod a+r /etc/apt/keyrings/docker.asc
-  sudo tee /etc/apt/sources.list.d/docker.sources <<EOF
-  Types: deb
-  URIs: https://download.docker.com/linux/ubuntu
-  Suites: $(. /etc/os-release && echo "${UBUNTU_CODENAME:-$VERSION_CODENAME}")
-  Components: stable
-  Architectures: $(dpkg --print-architecture)
-  Signed-By: /etc/apt/keyrings/docker.asc
-  EOF
-  sudo apt-get update
-  sudo apt-get install docker-ce docker-ce-cli containerd.io
-  ```
+Use Docker's convenience script (this also installs Docker Compose):
 
-- DNF Systems ([Fedora](https://docs.docker.com/install/linux/docker-ce/fedora/#os-requirements))
+```bash
+sudo apt-get install curl
+bash -c "$(curl -fsSL https://get.docker.com)"
+```
 
-  Use Docker's convenience script (this also installs Docker Compose):
+Or install it manually (this doesn't install Docker Compose):
 
-  ```bash
-  sudo dnf install curl
-  bash -c "$(curl -fsSL https://get.docker.com)"
-  ```
+```bash
+sudo apt-get update
+sudo apt-get install ca-certificates curl
+sudo install -m 0755 -d /etc/apt/keyrings
+sudo curl -fsSL https://download.docker.com/linux/debian/gpg -o /etc/apt/keyrings/docker.asc
+sudo chmod a+r /etc/apt/keyrings/docker.asc
+sudo tee /etc/apt/sources.list.d/docker.sources <<EOF
+Types: deb
+URIs: https://download.docker.com/linux/debian
+Suites: $(. /etc/os-release && echo "$VERSION_CODENAME")
+Components: stable
+Architectures: $(dpkg --print-architecture)
+Signed-By: /etc/apt/keyrings/docker.asc
+EOF
+sudo apt-get update
+sudo apt-get install docker-ce docker-ce-cli containerd.io
+```
 
-  or install manually (this doesn't install Docker Compose):
+## Fedora
 
-  ```bash
-  sudo dnf config-manager addrepo --from-repofile https://download.docker.com/linux/fedora/docker-ce.repo
-  sudo dnf install docker-ce docker-ce-cli containerd.io
-  sudo systemctl enable --now docker
-  ```
+Docker supports [these versions of Fedora](https://docs.docker.com/engine/install/fedora/#os-requirements).
 
-- Pacman Systems (Arch, Manjaro, EndeavourOS, etc.)
+Use Docker's convenience script (this also installs Docker Compose):
 
-  ```bash
-  sudo pacman -Sy docker
-  sudo systemctl enable --now docker
-  ```
+```bash
+sudo dnf install curl
+bash -c "$(curl -fsSL https://get.docker.com)"
+```
 
-- DNF/YUM Systems ([CentOS](https://docs.docker.com/install/linux/docker-ce/centos/#os-requirements))
+Or install it manually (this doesn't install Docker Compose):
 
-  Use Docker's convenience script (this also installs Docker Compose):
+```bash
+sudo dnf install curl
+sudo dnf config-manager addrepo --from-repofile https://download.docker.com/linux/fedora/docker-ce.repo
+sudo dnf install docker-ce docker-ce-cli containerd.io
+sudo systemctl enable --now docker
+```
 
-  ```bash
-  sudo yum install curl
-  bash -c "$(curl -fsSL https://get.docker.com)"
-  ```
+## macOS
 
-  or install manually (this doesn't install Docker Compose):
+With [Homebrew](https://brew.sh):
 
-  ```bash
-  sudo dnf -y install dnf-plugins-core
-  sudo dnf config-manager --add-repo https://download.docker.com/linux/centos/docker-ce.repo
-  sudo dnf install docker-ce docker-ce-cli containerd.io
-  sudo systemctl enable --now docker
-  ```
+```bash
+brew update
+brew upgrade --cask
+brew upgrade
+brew install --cask docker-desktop
+```
 
-- macOS Systems ([Homebrew](https://brew.sh))
+Then open Docker Desktop's settings, and turn on **Start Docker Desktop when you sign in to your computer** under **General**. Without it, Docker isn't running after a restart, and DockSTARTer2 can't use it.
 
-  ```bash
-  brew update
-  brew upgrade --cask
-  brew upgrade
-  brew install --cask docker
-  ```
+> Note: `brew install docker`, without `--cask`, only installs the `docker` command. It can't run containers by itself.
 
-  or
+## Raspberry Pi OS
 
-  ```bash
-  brew update
-  brew upgrade --cask
-  brew upgrade
-  brew install docker
-  ```
+DockSTARTer2 needs the 64-bit version of Raspberry Pi OS. Update the system, then use Docker's convenience script (this also installs Docker Compose):
 
-  Additional Steps for macOS:
-  - Run Docker at startup:
-    - In Docker Desktop (Docker.app) open settings and ensure "Start Docker Desktop when you sign in to your computer" is enabled in the General heading. This step is required to start Docker automatically after a restart and allow DockSTARTer2 to communicate with the Docker daemon.
-  - Approve Docker keychain permissions:
-    - At least once after installing DockSTARTer2 open the terminal.app from the macOS desktop and run the DockSTARTer2 command `ds2`. A keychain access dialog will pop up. Type your macOS login password into the dialog and click on "Always Allow".
+```bash
+sudo apt-get update
+sudo apt-get dist-upgrade
+sudo apt-get install curl
+bash -c "$(curl -fsSL https://get.docker.com)"
+```
+
+## Ubuntu
+
+Docker supports [these versions of Ubuntu](https://docs.docker.com/engine/install/ubuntu/#os-requirements).
+
+Use Docker's convenience script (this also installs Docker Compose):
+
+```bash
+sudo apt-get install curl
+bash -c "$(curl -fsSL https://get.docker.com)"
+```
+
+Or install it manually (this doesn't install Docker Compose):
+
+```bash
+sudo apt-get update
+sudo apt-get install ca-certificates curl
+sudo install -m 0755 -d /etc/apt/keyrings
+sudo curl -fsSL https://download.docker.com/linux/ubuntu/gpg -o /etc/apt/keyrings/docker.asc
+sudo chmod a+r /etc/apt/keyrings/docker.asc
+sudo tee /etc/apt/sources.list.d/docker.sources <<EOF
+Types: deb
+URIs: https://download.docker.com/linux/ubuntu
+Suites: $(. /etc/os-release && echo "${UBUNTU_CODENAME:-$VERSION_CODENAME}")
+Components: stable
+Architectures: $(dpkg --print-architecture)
+Signed-By: /etc/apt/keyrings/docker.asc
+EOF
+sudo apt-get update
+sudo apt-get install docker-ce docker-ce-cli containerd.io
+```
+
+## Add Yourself to the docker Group
+
+On Linux, only `root` and the members of the `docker` group can use Docker. DockSTARTer2 runs as you, so you have to be in that group:
+
+```bash
+sudo usermod -aG docker "$USER"
+```
+
+On Alpine, use this instead:
+
+```bash
+sudo addgroup "$USER" docker
+```
+
+This takes effect the next time you log in. Until then, DockSTARTer2 reports `Permission denied connecting to the Docker daemon socket`.
+
+> Note: Members of this group can do anything that `root` can on this computer. [Docker's documentation](https://docs.docker.com/engine/security/#docker-daemon-attack-surface) explains why.
