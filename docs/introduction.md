@@ -10,11 +10,11 @@
 
 ## What You Can Do With It
 
-- [Choose from more than 180 apps](basics/choosing-apps.md), and run the same one more than once
+- [Choose from more than 180 apps](basics/choosing-apps.md), and add any number of instances of each
 - [Change their settings](basics/editing-variables.md) in an editor that explains them and suggests values
 - Start, stop and update your apps [from the menus](basics/menus.md), with the keyboard or the mouse, or [with commands](basics/command-line-usage.md)
-- [Open the menus from another computer](advanced/server.md), over SSH or in a browser
-- [Change how the menus look](basics/appearance.md)
+- [Open the menus from another computer](advanced/server.md) or a phone, with the built-in web and SSH server
+- [Change how the menus look](basics/appearance.md) with themes and tints, or make your own
 - [Choose which image an app uses](images/image-sources.md)
 - [Change the apps that come with it](overrides/introduction.md), and [add your own](advanced/user-templates.md)
 

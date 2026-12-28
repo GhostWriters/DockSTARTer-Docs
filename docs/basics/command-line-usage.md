@@ -175,7 +175,7 @@ These start a new app template of your own, or copy a built-in one so you can ch
 | `ds2 --list-added` | Lists the apps you added |
 | `ds2 --man <appname>` | Shows an app's documentation |
 | `ds2 --stop <container>` | Stops any container, not only your apps. `--start` and `--restart` do the same, and `--stop-all`, `--start-all` and `--restart-all` are for every container there is |
-| `ds2 --theme <name>` | Applies a theme. See [Appearance](appearance.md) |
+| `ds2 --theme <name>` | Applies a theme. See [Themes and Appearance](appearance.md) |
 | `ds2 --server start` | Starts the server that opens the menus over SSH or in a browser. See [SSH and Web Server](../advanced/server.md) |
 | `ds2 --config-show` | Shows DockSTARTer2's own settings. See [Settings and Files](../advanced/settings-and-files.md) |
 | `ds2 --sysinfo` | Shows your versions and folders |
