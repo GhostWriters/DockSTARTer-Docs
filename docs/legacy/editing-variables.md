@@ -86,7 +86,7 @@ For `.env.app.<appname>` and for the global variables, you type the name and pre
 
 1. **The name so far.**
 2. **Any name.** In `.env`, an app's variables start with its name and two underscores, such as `DOZZLE__`.
-3. **Names for your override file.** `ENVIRONMENT`, `PORT` and `VOLUME` are for the sections with those names.
+3. **Names for your override file.** `ENVIRONMENT`, `PORT` and `VOLUME` are for the sections with those names, and `IP` is for the address that a port is open on.
 4. **CLEAR INPUT** starts the name over.
 5. **Select** is for **CLEAR INPUT**, and for the variables below it if there are any: the ones that DockSTARTer knows for any app, such as `__TAG`, and that this one doesn't have yet.
 6. **Edit** lets you type the rest of the name in the row you're on.

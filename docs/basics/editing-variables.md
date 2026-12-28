@@ -54,7 +54,7 @@ Press `Alt+A` in the editor.
 [![Adding a variable for Dozzle, with four numbered parts](../assets/guide_add_variable.svg)](../assets/guide_add_variable.svg)
 
 1. Type the name. In `.env`, an app's variables start with its name and two underscores, such as `DOZZLE__`.
-2. Or start from one of these, for a variable that you use in your [override file](../overrides/introduction.md): **Environment**, **Port** and **Volume** are for the sections with those names, and **Generic** is for anything else.
+2. Or start from one of these, for a variable that you use in your [override file](../overrides/introduction.md): **Environment**, **Port** and **Volume** are for the sections with those names, **IP Address** is for the address that a port is open on, and **Generic** is for anything else.
 3. **Stock Variables** are the ones that DockSTARTer2 knows for any app, such as its container's name. Pick one that the app doesn't have yet.
 4. **Create** adds it. If the variable is there already, this button is called **Go To** and takes you to it.
 

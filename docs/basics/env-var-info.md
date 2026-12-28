@@ -161,6 +161,7 @@ Each app has its own variables in `.env` too. They start with the app's name and
 | `<APPNAME>__TAG` | The version of the app's image. `latest` is the usual one |
 | `<APPNAME>__IMAGE_SOURCE` | Which image to use, for apps that have [more than one](../images/image-sources.md) |
 | `<APPNAME>__PORT_8989` | Your computer's port for the app. Only change the value; the number in the name is the app's usual port. See [Port Conflicts](port-conflicts.md) |
+| `<APPNAME>__IP_8989` | The IP address of your computer that the port in `<APPNAME>__PORT_8989` is open on. Blank is all of them, and `127.0.0.1` keeps other computers out. Names such as `localhost` don't work. Only some apps come with one |
 | `<APPNAME>__CONTAINER_NAME` | The name of the app's container |
 | `<APPNAME>__HOSTNAME` | The name that the app sees as the name of its computer |
 | `<APPNAME>__RESTART` | When Docker starts the app again by itself. `unless-stopped`, the usual one, means always, unless you stopped it. The others are `always`, `on-failure` and `no` |
