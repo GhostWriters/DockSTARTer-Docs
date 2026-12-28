@@ -8,7 +8,7 @@
 Output out/legacy_guide_add_variable.txt
 Source settings.tape
 Set Columns 88
-Set Rows 36
+Set Rows 39
 Hide
 Type "export PS1='$ ' && clear && ds -M config"
 Enter
@@ -31,8 +31,10 @@ Sleep 500ms
 Enter
 Wait+Screen /What variable would you like to create/
 Sleep 1s
-# Edit, the second button, on the third row
-Down@100ms 2
+# Edit, the second button, on PORT_, two rows above the last one
+End
+Sleep 200ms
+Up@100ms 2
 Right@200ms 2
 Enter
 Sleep 700ms
