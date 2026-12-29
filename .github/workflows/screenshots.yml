@@ -28,6 +28,10 @@ on:
         description: An artifact of the calling run holding a ds2 binary to use instead of a release's
         type: string
         default: ''
+      ref:
+        description: The DockSTARTer-Docs commit whose tapes are used, for a call from that repo (default the run's own)
+        type: string
+        default: ''
       ds1_commit:
         description: A DockSTARTer commit to install, tagged locally as tag, before its release exists
         type: string
@@ -53,7 +57,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: GhostWriters/DockSTARTer-Docs
-          ref: ${{ github.repository == 'GhostWriters/DockSTARTer-Docs' && github.sha || 'main' }}
+          ref: ${{ github.repository == 'GhostWriters/DockSTARTer-Docs' && (inputs.ref || github.sha) || 'main' }}
           sparse-checkout: screenshots
 
       - name: Choose the set

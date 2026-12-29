@@ -5,15 +5,14 @@ on:
     branches:
       - main
   repository_dispatch:
-    types: [templates-update]
+    types: [templates-update, app-update]
   pull_request:
   workflow_dispatch:
 
 jobs:
   # The screenshots show the latest releases: a set whose versions in
   # screenshots/versions/ are older than the latest is retaken and merged,
-  # which deploys again. Newer is a release whose screenshots merged before
-  # its tag, so it stays. The site deploys now either way.
+  # which deploys again. The site deploys now either way.
   check-screenshots:
     name: Check Screenshots
     if: github.event_name != 'pull_request'
@@ -71,6 +70,10 @@ jobs:
   build_and_deploy:
     name: Build and Deploy
     runs-on: ubuntu-latest
+    # One deployment at a time, so that an older one never finishes last.
+    concurrency:
+      group: ${{ github.event_name == 'pull_request' && format('build-{0}', github.run_id) || 'deploy' }}
+      cancel-in-progress: false
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
