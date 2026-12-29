@@ -54,7 +54,8 @@ if [[ -n ${templates_ref} ]]; then
 fi
 # App docs are README.md, co-located with each app's own template files --
 # rename to <appname>.md on copy so the apps' identically named READMEs don't
-# collide once flattened into docs/apps/.
+# collide once flattened into docs/apps/. Their links to each other,
+# ../<appname>/README.md, are changed to match.
 for appdir in "${templates}"/.apps/*/; do
 	appname="$(basename "${appdir}")"
 	# Skip non-alphanumeric folder names (e.g. legacy duplicates like
@@ -64,7 +65,8 @@ for appdir in "${templates}"/.apps/*/; do
 	esac
 	if [[ -f "${appdir}README.md" ]]; then
 		copy_doc "${appdir}README.md" "docs/apps/${appname}.md" \
-			"${templates_edit}/.apps/${appname}/README.md"
+			"${templates_edit}/.apps/${appname}/README.md" \
+			's#](\.\./\([a-zA-Z0-9]*\)/README\.md#](\1.md#g'
 	fi
 done
 # Orphaned docs with no matching .apps/ folder (e.g. removed/renamed apps).
