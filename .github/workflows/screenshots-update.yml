@@ -1,7 +1,8 @@
 # Retakes screenshot sets for this site only, with the latest releases, and
 # merges them with their versions in screenshots/versions/. deploy.yml calls it
-# when the versions there aren't the latest releases'. DockSTARTer and
-# DockSTARTer2 update their own copies at their releases.
+# when the versions there aren't the latest releases'. Nothing else merges a
+# release's screenshots here, so that they can't get in each other's way:
+# DockSTARTer and DockSTARTer2 only update their own copies.
 name: Update Screenshots
 
 on:
@@ -31,20 +32,38 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # A run that waited for another one starts from what that one merged.
+  start:
+    name: Find the Latest Commit
+    runs-on: ubuntu-latest
+    outputs:
+      commit: ${{ steps.main.outputs.commit }}
+    steps:
+      - name: Look up main
+        id: main
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          commit=$(gh api "repos/${GITHUB_REPOSITORY}/commits/main" --jq .sha)
+          echo "commit=${commit}" >> "$GITHUB_OUTPUT"
+
   take:
     name: Take Screenshots
+    needs: [start]
     uses: ./.github/workflows/screenshots.yml
     with:
       set: ${{ inputs.set }}
+      ref: ${{ needs.start.outputs.commit }}
 
   pull-request:
     name: Open Pull Request
-    needs: [take]
+    needs: [start, take]
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          ref: main
           token: ${{ secrets.SCREENSHOTS_PAT }}
           path: repo
 
@@ -59,8 +78,15 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.SCREENSHOTS_PAT }}
           SET: ${{ inputs.set }}
+          START: ${{ needs.start.outputs.commit }}
         run: |
           set -euo pipefail
+          # Screenshots merged while these were taken would be undone.
+          git fetch -q --depth=1 origin "${START}"
+          if [[ -n $(git diff --name-only "${START}" HEAD -- docs/assets screenshots) ]]; then
+            echo "::notice title=Screenshots::Other screenshots or tapes were merged meanwhile, so these aren't used. The site's run for that merge takes what is still missing; a manual run has to be started again."
+            exit 0
+          fi
           find ../screenshots -maxdepth 1 -type f -exec cp -t docs/assets {} +
           mkdir -p screenshots/versions
           cp ../screenshots/versions/* screenshots/versions/
