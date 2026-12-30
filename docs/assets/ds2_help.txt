@@ -1,4 +1,4 @@
-DockSTARTer2 [v2.20261230.0]
+DockSTARTer2 [v2.20261230.1]
 DockSTARTer-Templates [v1.20261230.1]
 Docker Compose SDK [v5.8.1]
 
@@ -203,11 +203,12 @@ CLI Commands:
 	".d"). A user copy takes precedence over the bundled template while it
 	exists -- useful for drafting/testing changes before a PR. Fails if the
 	destination already exists; add -f/--force to wipe and re-extract it.
---app-template-new <appname> [user:<subfolder>]
+--app-template-new <appname> [name:<display name>] [user:<subfolder>]
 	Scaffold a brand-new app template in the user app templates folder from
-	the .TEMPLATE reference. The optional subfolder is purely organizational
-	(its segments are auto-suffixed ".d"); the app is still identified by
-	its own folder name.
+	the .TEMPLATE reference. The optional display name is the one shown in
+	menus, such as "name:My App". The optional subfolder is purely
+	organizational (its segments are auto-suffixed ".d"); the app is still
+	identified by its own folder name.
 -p --prune
 	Remove unused docker resources
 -r --remove
