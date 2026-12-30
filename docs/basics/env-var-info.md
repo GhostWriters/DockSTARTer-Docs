@@ -82,7 +82,7 @@ Mounted in the containers that work with Docker itself, such as Watchtower, Dozz
 - Default value: `~/storage`
 
 Description:
-This directory will be mounted under `/storage` inside every container that has storage turned on (see `DOCKER_STORAGE_ON`). There is no specific use for this directory, it can be used however you like.
+This directory will be mounted under `/storage` inside every container that has storage turned on (see `DOCKER_STORAGE_ON`). There is no specific use for this directory, it can be used however you like. If it doesn't exist, it's created when an app that uses it starts.
 
 ## DOCKER_VOLUME_STORAGE2, DOCKER_VOLUME_STORAGE3, DOCKER_VOLUME_STORAGE4
 
