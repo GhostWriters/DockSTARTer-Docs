@@ -1,5 +1,5 @@
 DockSTARTer2 [v2.20261230.0]
-DockSTARTer-Templates [v1.20261230.0]
+DockSTARTer-Templates [v1.20261230.1]
 Docker Compose SDK [v5.8.1]
 
 Usage: ds2 [<Flags>] [<Command>] ...
