@@ -63,7 +63,9 @@ The `${DOCKER_VOLUME_STORAGE}` location is public to all apps that need it. That
 
 ## Permissions
 
-Most containers run as the user and the group in `PUID` and `PGID`, so their folders have to belong to that user. When DockSTARTer2 starts an app, it creates the folders that the app needs, and gives them the right owner. That includes the few apps with a folder that has to belong to somebody else. It doesn't change folders that already have files in them.
+Most containers run as the user and the group in `PUID` and `PGID`, so their folders have to belong to that user. When DockSTARTer2 starts an app, it creates the folders that the app needs, your storage folders included, and gives them the right owner. That includes the few apps with a folder that has to belong to somebody else. App folders that Docker created earlier, which belong to `root`, get the right owner too. It doesn't change folders that already have files in them.
+
+If a folder is missing where a disk or a network share may not be mounted, DockSTARTer2 asks before it creates it there.
 
 If an app can't write to its folder, for example because you copied its files there as another user, give the folder back, using your own `PUID` and `PGID`:
 
@@ -80,6 +82,10 @@ Linux only lets an administrator give files to another user, so DockSTARTer2 use
 | `ds2 --setcap` | Asks the question again |
 | `ds2 --config-setcap` | Turns it on without asking |
 | `ds2 --config-no-setcap` | Turns it off |
+
+## Config Files
+
+Some apps, such as [Prometheus](../apps/prometheus.md) and [Mosquitto](../apps/mosquitto.md), don't start until there's a certain file in their config folder. DockSTARTer2 copies that file from the app's template when it starts the app. It never replaces a file that's already there, so you can change yours. To start over, delete the file, and restart the app with `ds2 -c restart <appname>`.
 
 ## Ports
 

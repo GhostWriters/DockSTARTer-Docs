@@ -6,7 +6,8 @@ Each of these apps has an `<APPNAME>__IMAGE_SOURCE` variable in `.env` that
 picks which one runs.
 
 Apps with a choice of image: [Bazarr](../apps/bazarr.md),
-[Jackett](../apps/jackett.md), [Jellyfin](../apps/jellyfin.md),
+[DoplarrRS](../apps/doplarrrs.md), [Jackett](../apps/jackett.md),
+[Jellyfin](../apps/jellyfin.md),
 [Lidarr](../apps/lidarr.md), [NZBGet](../apps/nzbget.md),
 [NZBHydra2](../apps/nzbhydra2.md), [Plex](../apps/plex.md),
 [Prowlarr](../apps/prowlarr.md), [qBittorrent](../apps/qbittorrent.md),
@@ -30,7 +31,7 @@ SABNZBD__IMAGE_SOURCE='hotio'
 | blank or `default` | the template's default image |
 | `lsio` | linuxserver's image, which supports [docker mods](linuxserver.md) |
 | `hotio` | hotio's image, which has a [built-in WireGuard VPN](hotio.md) |
-| `official` | the app developer's own image: [Jellyfin](../apps/jellyfin.md), [NZBGet](../apps/nzbget.md), [Plex](../apps/plex.md), [qBittorrent](../apps/qbittorrent.md), [Requestrr](../apps/requestrr.md) (in place of `lsio`), [Seerr](../apps/seerr.md), [SickChill](../apps/sickchill.md), [Tautulli](../apps/tautulli.md) and [Unpackerr](../apps/unpackerr.md) |
+| `official` | the app developer's own image: [DoplarrRS](../apps/doplarrrs.md), [Jellyfin](../apps/jellyfin.md), [NZBGet](../apps/nzbget.md), [Plex](../apps/plex.md), [qBittorrent](../apps/qbittorrent.md), [Requestrr](../apps/requestrr.md) (in place of `lsio`), [Seerr](../apps/seerr.md), [SickChill](../apps/sickchill.md), [Tautulli](../apps/tautulli.md) and [Unpackerr](../apps/unpackerr.md) |
 
 The value isn't case sensitive. Blank follows the template, so if the default
 image ever changes, the app moves with it; set `lsio` to stay on linuxserver's

@@ -82,6 +82,12 @@ A user template can also be used in place of the [override file](../overrides/in
 | A new app gets its own variables, and can be enabled, disabled, added and removed | No | Yes |
 | Template updates still reach the app | Yes: your changes are merged on top | No: your copy replaces the built-in template until you remove it or replace it with `-f` |
 
+## Config Files
+
+If your app needs a file in its config folder before it can start, put the file in a folder named `config` in the template, and in there in one with the app's name. `myapp/config/myapp/etc/settings.yml` is copied to `~/.config/appdata/myapp/etc/settings.yml` when the app starts, unless that file exists. For an instance such as `MyApp__4K`, it goes to `~/.config/appdata/myapp__4k/etc/settings.yml`.
+
+If another container of the app has a config folder of its own, such as `myapp-database`, put its files in `config/myapp-database`. For an app with more than one image, `config-<source>` has the files for one of the other images.
+
 ## After Making Changes
 
 Enable a new app the usual way, for example with `ds2 -a myapp`, then run `ds2 -c` to apply your changes. User templates are shown underlined in the menus and in command output, so you can tell them apart from built-in apps.
