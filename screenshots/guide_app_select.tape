@@ -1,7 +1,7 @@
-# callout left "Add" (\[✓\]) .*ActualBudget
+# callout left "Add" (\[✓\]) .*Actual ?Budget
 # callout left "Turn on" \[ \] +(\[ \]) .*Adminer
-# callout left "Instances" (▸) +AirdcPP
-# callout left "Its page" AirsonicAdvanced
+# callout left "Instances" (▸) +Air[Dd][Cc]
+# callout left "Its page" Airsonic ?Advanced
 # callout right "Reset, help, | close" \[↺\] ... \[×\]
 # callout bottom "Save the changes" Apply
 # callout bottom "Undo the changes" Reset
