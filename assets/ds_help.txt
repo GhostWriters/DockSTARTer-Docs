@@ -1,0 +1,203 @@
+Usage: ds [<Flags>] [<Command>] ...
+NOTE: The 'ds' shortcut is only available after the first run of
+	bash main.sh
+
+This is the main DockSTARTer script.
+For regular usage you can run without providing any options.
+
+You may include multiple commands on the command-line, and they will be executed in
+the order given, only stopping on an error. Any flags included only apply to the
+following command, and get reset before the next command.
+
+Any command that takes a variable name, the variable will by default be looked for
+in the global '.env' file. If the variable name used is in form of 'app:var', it
+will instead refer to the variable '<var>' in '.env.app.<app>'.  Some commands
+that take app names can use the form 'app:' to refer to the same file.
+
+
+Flags:
+
+-f --force
+	Force certain install/upgrade actions to run even if they would not be needed.
+-g --gui
+	Use dialog boxes
+-v --verbose
+	Verbose
+-x --debug
+	Debug
+-y --yes
+	Assume Yes for all prompts
+
+CLI Commands:
+
+-a --add <app> [<app> ...]
+	Add the default variables for the app(s) specified
+-c --compose < pull | up | down | stop | restart | pause | unpause | update > [<app> ...]
+	Run docker compose commands. If no command is given, it does an 'update'.
+	The 'update' command is the same as a 'pull' followed by an 'up'
+-c --compose < generate | merge >
+	Generates the 'docker-compose.yml' file
+--config-display-engine < dialog | whiptail >
+	Select the display engine used for the TUI.
+--config-pm <package manager>
+	Select the specified package manager to install dependencies
+--config-pm-auto
+	Autodetect the package manager
+--config-pm-list
+	Lists the compatible package managers
+--config-pm-table
+	Lists the compatible package managers in a table format
+--config-pm-existing-list
+	Lists the existing package managers
+--config-pm-existing-table
+	Lists the existing package managers in a table format
+--config-show
+--show-config
+	Shows the current configuration options
+-e --env
+	Update your '.env' files with new variables
+--env-appvars <app> [<app> ...]
+	List all variable names for the app(s) specified
+--env-appvars-lines <app> [<app> ...]
+	List all variables and values for the app(s) specified
+--env-appfiles <app> [<app> ...]
+	List all '.env.app.*' var files for the app(s) specified
+--app-template-extract <appname> user:<subfolder>
+	Copy a bundled app template into the user app templates folder, where it takes
+	precedence over the bundled one while it exists. The optional subfolder only
+	organizes them; each of its levels gets a '.d' suffix. Add
+	-f or --force to replace an existing copy.
+--app-template-new <appname> user:<subfolder>
+	Create a new app template in the user app templates folder from the
+	'.TEMPLATE' reference. The optional subfolder works as above.
+--env-get <var> [<var> ...]
+--env-get=<var>
+	Get the value of a <var>iable (variable name is forced to UPPER CASE)
+--env-get-line <var> [<var> ...]
+--env-get-line=<var>
+	Get the line of a <var>iable (variable name is forced to UPPER CASE)
+--env-get-literal <var> [<var> ...]
+--env-get-literal=<var>
+	Get the literal value (including quotes) of a <var>iable (variable name is forced to UPPER CASE)
+--env-get-lower <var> [<var> ...]
+--env-get-lower=<var>
+	Get the value of a <var>iable
+--env-get-lower-line <var> [<var> ...]
+--env-get-lower-line=<var>
+	Get the line of a <var>iable
+--env-get-lower-literal <var> [<var> ...]
+--env-get-lower-literal=<var>
+	Get the literal value (including quotes) of a <var>iable
+--env-set <var>=<val>
+--env-set=<var>,<val>
+	Set the <val>ue of a <var>iable (variable name is forced to UPPER CASE).
+--env-set-lower <var>=<val>
+--env-set-lower=<var>,<val>
+	Set the <val>ue of a <var>iable
+-l --list
+	List all apps
+--list-added
+	List added apps
+--list-builtin
+	List builtin apps
+--list-deprecated
+	List deprecated apps
+--list-enabled
+	List enabled apps
+--list-disabled
+	List disabled apps
+--list-nondeprecated
+	List non-deprecated apps
+--list-referenced
+	List referenced apps (whether they are "built in" or not). An app is considered
+	"referenced" if there is a variable matching the app's name in the global '.env',
+	there are any variables in the file '.env.app.<app>', or the file '.env.app.<app>'
+	is referenced in 'docker-compose.override.yml'.
+-h --help
+	Show this usage information
+-h --help <option>
+	Show the usage of the specified option
+-i --install
+	Install/update all dependencies
+-p --prune
+	Remove unused docker resources
+-r --remove
+	Prompt to remove variables for all disabled apps
+-r --remove <app> [<app> ...]
+	Prompt to remove the variables for the app specified
+-R --reset
+	Resets DockSTARTer to always process environment files.
+	This is usually not needed unless you have modified application templates yourself.
+-s --status <app> [<app> ...]
+	Returns the enabled/disabled status for the app specified
+--status-disable <app> [<app> ...]
+	Disable the app specified
+--status-enable <app> [<app> ...]
+	Enable the app specified
+-t --test <test_name>
+	Run tests to check the program
+-T --theme
+	Re-applies the current theme to the GUI
+-T --theme <themename>
+	Applies a named embedded theme
+-T --theme user:<themename>
+	Applies a user theme from the user themes folder
+-T --theme <path>.dstheme
+-T --theme file:<path>
+	Applies a theme from an arbitrary file path
+--theme-list
+	Lists the available themes
+--theme-table
+	Lists the available themes in a table format
+--theme-lines
+--theme-no-lines
+	Turn the line drawing characters on or off in the GUI
+--theme-borders
+--theme-no-borders
+	Turn the borders on and off in the GUI
+--theme-shadows
+--theme-no-shadows
+	Turn the shadows on or off in the GUI
+--theme-scrollbar
+--theme-no-scrollbar
+	Turn the scrollbar on or off in the GUI
+--theme-extract <themename> <destdir> <filename>
+	Extract a theme to a file (use user:<name> for user themes; user: as destdir for the user themes folder)
+--theme-extract-all <destdir>
+	Extract all embedded themes to a directory (use user: for the user themes folder)
+-u --update
+	Update DockSTARTer and DockSTARTer-Templates to the latest commits from the current branch
+-u --update <AppRef> <TemplateRef>
+	Update DockSTARTer and DockSTARTer-Templates to specified branches, tags, or commits
+--update-app
+	Update DockSTARTer to the latest commits from the current branch
+--update-app <AppRef>
+	Update DockSTARTer to the specified branch, tag, or commit
+--update-templates
+	Update DockSTARTer-Templates to the latest commits from the current branch
+--update-templates <TemplateRef>
+	Update DockSTARTer-Templates to the specified branch, tag, or commit
+--uninstall
+	Uninstall DockSTARTer
+-V --version
+	Display version information
+-V --version <AppRef> <TemplateRef>
+	Display version information for the specified branches, tags, or commits
+
+Menu Commands:
+
+-M --menu
+	Start the menu system.
+	This is the same as typing 'ds'.
+-M --menu < main | config | options >
+	Load the specified page in the menu.
+-M --menu < options-display | display >
+	Load the Display Options page in the menu.
+-M --menu < options-display-engine | display-engine >
+	Load the Display Engine page in the menu.
+-M --menu < options-theme | theme >
+	Load the Theme Chooser page in the menu.
+-M --menu < config-app-select | app-select | select >
+	Load the Application Selection page in the menu.
+-S --select
+	Load the Application Selection page in the menu.

@@ -1,0 +1,476 @@
+DockSTARTer2 [v2.20270101.0]
+DockSTARTer-Templates [v1.20261230.1]
+Docker Compose SDK [v5.8.1]
+
+Usage: ds2 [<Flags>] [<Command>] ...
+
+This is the main DockSTARTer2 application.
+For regular usage you can run without providing any options.
+
+You may include multiple commands on the command-line, and they will be executed in
+the order given, only stopping on an error. Any flags included only apply to the
+following command, and get reset before the next command.
+
+Any command that takes a variable name, the variable will by default be looked for
+in the global '.env' file. If the variable name used is in form of 'app:var', it
+will instead refer to the variable '<var>' in '.env.app.<app>'.  Some commands
+that take app names can use the form 'app:' to refer to the same file.
+
+Flags:
+
+-f --force
+	Force certain install/upgrade actions to run even if they would not be
+	needed.
+-g --gui
+	Use dialog boxes
+-v --verbose
+	Verbose. Give it again for more detail: -v adds Docker image details and
+	every dependency and health check line to compose output, -vv adds image
+	layers too. -v=N or --verbose=N (or :N) sets the level to N, e.g. -v=2
+	is -vv and -v=0 turns it off; a later -v still adds one
+-x --debug
+	Debug
+-y --yes
+	Assume Yes for all prompts
+-F --follow
+	Follow log output (used with --logs) -- like other modifiers, must come
+	before the command it modifies, e.g. -F --logs <container>. Ctrl+C stops
+	following and goes on to the next command.
+-D --deps
+	Include everything the apps affect (used with -c) -- for stop, kill,
+	pause, unpause, rm, down and restart, the apps that depend on them (up
+	and the like already include their dependencies). Must come before the
+	command, e.g. -D -c stop <app>
+--no-deps
+	Act on the named apps only (used with -c) -- no dependencies for up,
+	update, create, start and pull, and no restart: true dependents for
+	restart. Must come before the command, e.g. --no-deps -c up <app>
+
+CLI Commands:
+
+-a --add <app> [<app> ...]
+	Add the default variables for the app(s) specified
+-c --compose < pull | up | down | stop | start | restart | create | rm | kill | pause | unpause | update > [<app> ...]
+	Run docker compose commands. If no command is given, it does an
+	'update'. The 'update' command is the same as a 'pull' followed by an
+	'up'.
+	Filters pick the apps instead:
+	  - sonarr          every app but sonarr
+	  - sonarr radarr   every app but those two
+	  radarr + sonarr   just those two
+	A lone '-' or '+' takes the words after it, up to the next one, as a
+	group; the groups apply left to right, starting from every app, '-'
+	removing and '+' adding. Names in a group are a list, and
+	'service:sonarr' is the same as 'sonarr'. An app a '-' removed that the
+	command would bring back as a dependency stops it; add --no-deps to act
+	on the filtered apps only.
+-c --compose run <job>
+	Run a job from the compose files now, after starting its dependencies,
+	and show its output
+-c --compose status [<app> ...]
+	Show the state of the services, networks, models and jobs without
+	changing anything: each in the group of its state, with the state and
+	log of any service crashing, failed to start or exited with an error,
+	watched for a few seconds to catch a crash loop, what holds a port one
+	couldn't bind, the services still running an older image than the one on
+	disk for their tag, and the images whose registry has a newer image for
+	their tag, without pulling it
+-c --compose < generate | merge >
+	Generates the 'docker-compose.yml' file
+--start <container> [<container> ...]
+	Start container(s) by name (raw 'docker start', not compose-scoped)
+--stop <container> [<container> ...]
+	Stop container(s) by name (raw 'docker stop', not compose-scoped)
+--restart <container> [<container> ...]
+	Restart container(s) by name (raw 'docker restart', not compose-scoped)
+--start-all
+--stop-all
+--restart-all
+	Start/stop/restart every container Docker knows about, not just
+	DockSTARTer2-managed ones
+--start-stopped
+--stop-started
+--restart-started
+	Same as the -all variants, but only targets currently-stopped/-running
+	containers
+--logs <container>
+	Show container logs by name (raw 'docker logs', not compose-scoped). Use
+	-F --logs to follow.
+--config-show
+--show-config
+	Shows the current configuration options
+--config-folder [<path>]
+	Sets the folder that the apps' settings folder, 'appdata', is in by
+	default. Nothing is moved there; no argument shows it.
+--config-compose-folder [<path>]
+	Sets the folder with the '.env' and 'docker-compose.yml' files. Nothing
+	is moved there; no argument shows it.
+--config-panel <log|console|none> [<local|ssh|web|all|a,b,c>]
+	Sets which panel shows below the menus (see -T for connection types).
+--config-web-ancestors [<site> ...|none]
+--config-web-frame-ancestors [<site> ...|none]
+	Sets the sites allowed to embed the web server in a frame (CSP
+	frame-ancestors), such as a dashboard at https://organizr.example.com.
+	none clears them; no argument shows them. Takes effect when the server
+	restarts.
+--config-web-hosts [<host> ...|none]
+--config-web-allowed-hosts [<host> ...|none]
+	Sets the host names browsers may use to reach the web server with plain
+	HTTP and no password, such as a reverse proxy's ds2.example.com. Other
+	names are refused, except IP addresses, localhost, names under
+	.localhost and this machine's hostname. * (the default) allows any name;
+	none allows only those; no argument shows them. Takes effect when the
+	server restarts.
+--disconnect
+	Close the session that is editing the configuration, waiting up to 10
+	seconds for it. With -f, the program it runs in is stopped if it doesn't
+	close; for a server, that ends every session.
+--disconnect all|web|ssh|<port>|<ip>
+	Disconnect server sessions: all of them, those of the web or the SSH
+	server, those of the server using a port, or those from an IP address.
+-e --env
+	Update your '.env' files with new variables
+--env-appvars <app> [<app> ...]
+	List all variable names for the app(s) specified
+--env-appvars-lines <app> [<app> ...]
+	List all variables and values for the app(s) specified
+--env-get <var> [<var> ...]
+--env-get=<var>
+	Get the value of a <var>iable (variable name is forced to UPPER CASE)
+--env-get-line <var> [<var> ...]
+--env-get-line=<var>
+	Get the line of a <var>iable (variable name is forced to UPPER CASE)
+--env-get-literal <var> [<var> ...]
+--env-get-literal=<var>
+	Get the literal value (including quotes) of a <var>iable (variable name
+	is forced to UPPER CASE)
+--env-get-lower <var> [<var> ...]
+--env-get-lower=<var>
+	Get the value of a <var>iable
+--env-get-lower-line <var> [<var> ...]
+--env-get-lower-line=<var>
+	Get the line of a <var>iable
+--env-get-lower-literal <var> [<var> ...]
+--env-get-lower-literal=<var>
+	Get the literal value (including quotes) of a <var>iable
+--env-set <var>=<val>
+--env-set=<var>,<val>
+	Set the <val>ue of a <var>iable (variable name is forced to UPPER CASE).
+--env-set-lower <var>=<val>
+--env-set-lower=<var>,<val>
+	Set the <val>ue of a <var>iable
+--env-set-literal <var>=<val>
+--env-set-literal=<var>,<val>
+	Set the literal <val>ue (written as given, quotes included) of a
+	<var>iable (variable name is forced to UPPER CASE)
+--env-set-lower-literal <var>=<val>
+--env-set-lower-literal=<var>,<val>
+	Set the literal <val>ue (written as given, quotes included) of a
+	<var>iable
+--env-edit <var>
+--env-edit <app>:<var>
+	Open the value picker TUI for a <var>iable (upper-cased)
+--env-edit-lower <var>
+--env-edit-lower <app>:<var>
+	Open the value picker TUI for a <var>iable (preserve case)
+-h --help
+	Show this usage information
+-h --help <option>
+	Show the usage of the specified option
+--man <app>
+	Show documentation for the app specified
+--env-appfiles <app>
+	List all .env.app.* var files for the app specified
+-l --list
+	List all apps
+--list-added
+	List added apps
+--list-builtin
+	List builtin apps
+--list-deprecated
+	List deprecated apps
+--list-enabled
+	List enabled apps
+--list-disabled
+	List disabled apps
+--list-nondeprecated
+	List non-deprecated apps
+--list-referenced
+	List referenced apps
+--app-template-extract <appname> [user:<subfolder>]
+	Extract a bundled app template's folder into the user app templates
+	folder (optional subfolder is purely organizational, auto-suffixed
+	".d"). A user copy takes precedence over the bundled template while it
+	exists -- useful for drafting/testing changes before a PR. Fails if the
+	destination already exists; add -f/--force to wipe and re-extract it.
+--app-template-new <appname> [name:<display name>] [user:<subfolder>]
+	Scaffold a brand-new app template in the user app templates folder from
+	the .TEMPLATE reference. The optional display name is the one shown in
+	menus, such as "name:My App". The optional subfolder is purely
+	organizational (its segments are auto-suffixed ".d"); the app is still
+	identified by its own folder name.
+-p --prune
+	Remove unused docker resources
+-r --remove
+	Prompt to remove variables for all disabled apps
+-r --remove <app> [<app> ...]
+	Prompt to remove the variables for the app specified
+-R --reset
+	Resets DockSTARTer2 to always process environment files. This is usually
+	not needed unless you have modified application templates yourself.
+--uninstall
+	Uninstall DockSTARTer2
+--server [status]
+	Show the server status.
+--server start [<sshPort> [<webPort>]]
+	Start the server daemon in the background. Port args override the config
+	file; 0 leaves that server off.
+--server start-ssh [<sshPort>]
+--server start-web [<webPort>]
+	Start the server daemon with only its SSH or its web server, whatever
+	the config file says.
+--server stop [<port>]
+	Stop the running server daemon. Specify a port (SSH or web) to stop a
+	specific instance.
+--server restart [<port> [<newSshPort> [<newWebPort>]]]
+	Stop and restart the server daemon, or start it if it isn't running.
+	Optionally target a specific instance by port (SSH or web) and override
+	ports for the new instance. Use 0 or "" to target the single running
+	instance when changing ports without specifying a target port.
+--server disconnect [all|web|ssh|<port>|<ip>]
+	Same as --disconnect.
+--server install [<sshPort> [<webPort>]]
+	Install the OS service unit for the server daemon. Port args are written
+	into the service unit and override the config file.
+--server uninstall
+	Remove the OS service unit for the server daemon.
+--server enable [<sshPort> [<webPort>]]
+	Install (if needed) and enable the server to start at boot.
+--server disable
+	Disable the server from starting at boot (keeps it installed).
+--server-daemon [<sshPort> [<webPort>]]
+	Run the server daemon directly in the foreground (blocking). Useful if
+	you want to manage the process yourself rather than using '--server
+	start'.
+-s --status <app> [<app> ...]
+	Returns the enabled/disabled status for the app specified
+--status-disable <app> [<app> ...]
+	Disable the app specified
+--status-enable <app> [<app> ...]
+	Enable the app specified
+-t --test <test_name>
+	For developers: run the Go tests with that name, in the source folder
+	this is started in
+-T --theme [<themename> | user:<themename> | <path>.ds2theme | file:<path>] [<local|ssh|web|all|a,b,c>]
+	Apply a theme. No arg shows the current theme.
+	  <themename>: embedded theme   user:<themename>: user themes folder
+	  <path>.ds2theme or file:<path>: arbitrary file path
+	This and the commands below marked with a connection-type list set that
+	setting separately for local, ssh, and web sessions; omitting it targets
+	all three. A value-taking command given only a type list shows the
+	current value for those types.
+	  local: DS2 run in a terminal on this machine (including one reached
+	  through a normal SSH login)
+	  ssh: DS2's own SSH server   web: DS2's own web server
+--theme-list
+	Lists the available themes
+--theme-table
+	Lists the available themes in a table format
+--theme-lines | --theme-no-lines [<local|ssh|web|all|a,b,c>]
+	Turn line drawing characters on or off in the GUI
+--theme-borders | --theme-no-borders [<local|ssh|web|all|a,b,c>]
+	Turn borders on or off in the GUI
+--theme-large-buttons | --theme-no-large-buttons [<local|ssh|web|all|a,b,c>]
+	Turn large (bordered) button style on or off in the GUI
+--theme-large-titlebars | --theme-no-large-titlebars [<local|ssh|web|all|a,b,c>]
+	Turn large (bordered) title bars on or off in the GUI
+--theme-shadows | --theme-no-shadows [<local|ssh|web|all|a,b,c>]
+	Turn shadows on or off in the GUI
+--theme-shadow-level <level> [<local|ssh|web|all|a,b,c>]
+	Set the shadow level (0-4 or off/light/medium/dark/solid)
+--theme-scrollbars | --theme-no-scrollbars [<local|ssh|web|all|a,b,c>]
+	Turn the scrollbar on or off in the GUI
+--theme-spinners | --theme-no-spinners [<local|ssh|web|all|a,b,c>]
+	Turn the CLI spinner on or off
+--theme-spinner-speed <ms> [<local|ssh|web|all|a,b,c>]
+	Set spinner frame speed in milliseconds (50-5000, default 120)
+--theme-refresh-rate <ms> [<local|ssh|web|all|a,b,c>]
+	Set screen repaint interval in milliseconds (16-1000, default 60)
+--theme-border-color <level> [<local|ssh|web|all|a,b,c>]
+	Set the border color (1=Border, 2=Border2, 3=Both)
+--theme-dialog-title <align> [<local|ssh|web|all|a,b,c>]
+	Set dialog title alignment (left or center)
+--theme-submenu-title <align> [<local|ssh|web|all|a,b,c>]
+	Set submenu title alignment (left or center)
+--theme-panel-title <align> [<local|ssh|web|all|a,b,c>]
+	Set log panel title alignment (left or center)
+--theme-checkbox-brackets <mode> [<local|ssh|web|all|a,b,c>]
+	Set checkbox bracket visibility (never, selected, or always)
+--theme-radio-brackets <mode> [<local|ssh|web|all|a,b,c>]
+	Set radio button bracket visibility (never, selected, or always)
+--theme-menu-brackets | --theme-no-menu-brackets [<local|ssh|web|all|a,b,c>]
+	Turn brackets around the focused menu item's tag on or off
+--theme-tab-layout <layout> [<local|ssh|web|all|a,b,c>]
+	Set the vars editor's tab layout when 2 tabs are open (maximized,
+	sidebyside, or stacked)
+--theme-logo <mode> [<local|ssh|web|all|a,b,c>]
+	Set how the status bar shows the application name (text, original,
+	autocolor, or theme); the logo needs a terminal that shows images
+--theme-status-bar-size <size> [<local|ssh|web|all|a,b,c>]
+	Set the status bar's fewest rows (small 1, medium 2, or large 3); a
+	narrow terminal adds more
+--theme-markdown-hyperlinks <mode> [<local|ssh|web|all|a,b,c>]
+	Set markdown hyperlink rendering (off, inline, or auto)
+--theme-hyperlinks <mode> [<local|ssh|web|all|a,b,c>]
+	Set DS2's own console/path hyperlink rendering (off, inline, or auto)
+--theme-show-preview | --theme-no-show-preview [<local|ssh|web|all|a,b,c>]
+	Show or hide the Appearance Settings preview panel by default
+--theme-pane-layout <layout> [<local|ssh|web|all|a,b,c>]
+	Set the layout of Appearance Settings' Theme/Tint/Overrides panes
+	(maximized, sidebyside, or stacked)
+--theme-extract <themename> [<destdir> [<filename>]]
+	Extract a theme to a file (use user:<name> for user themes; user: as
+	destdir for the user themes folder). An existing file is only replaced
+	with -f.
+--theme-extract-all [<destdir>]
+	Extract all embedded themes to a directory (use user: for the user
+	themes folder). Existing files are only replaced with -f.
+--tint
+	Show the current ANSI palette tint status for local/ssh/web
+--tint <ref> [<local|ssh|web|all|a,b,c>] [<menu|programbox|cli|a,b,c>]
+	Set an ANSI palette tint. Connection type and element may be given in
+	either order; either or both may be omitted, meaning all. A trailing ":"
+	(e.g. "programbox:") is accepted but not required. <ref> is one of:
+	<scheme-name> -- searches user:, then embedded:, then repo: (below) for
+	a matching name, using whichever is found first
+	user:<name> -- a scheme file in the user tint folder
+	embedded:<name> -- one of DS2's own bundled base16 schemes
+	repo:<scheme-name> -- downloads a tinted-theming scheme (see
+	--tint-list/--tint-table). Prefix <scheme-name> with base16-/base24-
+	(tinty's own scheme-ID form, e.g. base16-mocha) to force which of the
+	two
+	file:<path> -- a local base16 scheme YAML file
+	"" or none: -- clears the tint
+	menu is DS2's own menus/dialogs/panels; programbox is a streamed command
+	dialog's output; cli is a bare, non-interactive invocation, only ever
+	meaningful for local. cli is silently skipped for ssh/web when the
+	connection type is omitted or all, but an error if a connection type
+	other than local is named explicitly alongside it.
+--tint-list [<repo:|user:|embedded:|all:> ...] [<search-word> ...]
+	List scheme names as base16-/base24-<scheme-name>, from the given
+	source(s) (default: all; args may repeat, mix commas and spaces, and
+	come in any order). More than one source prefixes each name "<source>:"
+	to stay unambiguous. Every search word given must match a whole word
+	(case-insensitive) in the slug; a bare base16/base24 word narrows by
+	system instead (e.g. --tint-list repo: ayu base24).
+--tint-table [<repo:|user:|embedded:|all:> ...] [<search-word> ...]
+	Show a table of schemes: slug, description, base16/base24 availability,
+	from the given source(s) (default: all; args may repeat, mix commas and
+	spaces, and come in any order). Every search word given must match a
+	whole word somewhere in the scheme's metadata (slug, name, variant, or
+	author -- e.g. --tint-table ayu dark or Kempson,light). More than one
+	source adds a Source column.
+--theme-tint [<local|ssh|web|all|a,b,c>] [<menu|programbox|cli|a,b,c>]
+	Enable an already-configured ANSI palette tint. Either arg may be
+	omitted (meaning all) or given in either order. A trailing ":" on an
+	element (e.g. "programbox:") is accepted but not required.
+--theme-no-tint [<local|ssh|web|all|a,b,c>] [<menu|programbox|cli|a,b,c>]
+	Disable an already-configured ANSI palette tint without discarding it.
+	Same optional, either-order args as --theme-tint.
+--ansi-override <slot> <value> [<local|ssh|web|all|a,b,c>] [<menu|programbox|cli|a,b,c>]
+	Override one of the palette's colors directly, independent of any tint.
+	Connection type and element may be given in either order; no connection
+	type means all, and no element means menu.
+	  <slot>: black, red, green, yellow, blue, magenta, cyan, white, or
+	  bright-<one of those>; or a base16/base24 slot name (base08 for red,
+	  etc.)
+	  <value>: a color name, a hex color such as ff8800 (with its #, put it
+	  in quotes for the shell), or none to clear it
+--theme-ansi-override [<local|ssh|web|all|a,b,c>] [<menu|programbox|cli|a,b,c>]
+	Enable already-configured ANSI color overrides. Either arg may be
+	omitted (meaning all) or given in either order. A trailing ":" on an
+	element (e.g. "programbox:") is accepted but not required.
+--theme-no-ansi-override [<local|ssh|web|all|a,b,c>] [<menu|programbox|cli|a,b,c>]
+	Disable ANSI color overrides without discarding them. Same optional,
+	either-order args as --theme-ansi-override.
+-u --update [<AppVersionOrChannel> [<TemplateBranch>]]
+	Update DockSTARTer2 and DockSTARTer-Templates. Optionally specify
+	version/channel and template branch.
+--update-app [<AppVersionOrChannel>]
+	Update DockSTARTer2 only. Optionally specify a version like 'v2.0.0.1'
+	or a channel like 'testing'.
+--update-templates [<TemplateBranch>]
+	Update DockSTARTer-Templates only. Optionally specify a branch.
+
+	Any of the above accept <owner>[/<repo>]@<ref> in place of a bare
+	version/branch to update from a fork instead of the official repo, e.g.
+	'someuser@my-branch' or 'someuser/DockSTARTer-Templates@my-branch'. A
+	trailing '@' with nothing after it (e.g. 'someuser@') switches repos
+	while keeping the normal default branch/channel. A leading '@' with
+	nothing before it (e.g. '@main', or just '@' alone) explicitly means the
+	official repo.
+
+	Omitting the argument entirely repeats whichever repo is currently in
+	play -- for --update-templates, whatever a prior explicit call last
+	switched to; for --update-app/-u's app version, whichever repo the
+	running binary was actually built from. The leading-'@' form above
+	forces back to the official repo either way without having to
+	remember/retype a branch name.
+--setcap
+	Offer to grant the CAP_CHOWN/CAP_FOWNER Linux file capabilities to the
+	DockSTARTer2 binary (via 'sudo setcap'), so permission fixes never need
+	'sudo'. Combine with -y for scripted setup. Re-applied automatically
+	after updates.
+--config-setcap
+	Enable and apply the capability grant directly, without asking.
+--config-no-setcap
+	Disable the capability grant and remove it from the binary.
+-V --version [<AppVersionOrChannel> [<TemplateBranch>]]
+	Display version information. With a version, channel or branch, as -u
+	takes them, display the newest version there instead.
+--sysinfo
+	Display diagnostic system info (versions, paths, user info) -- the same
+	info shown in a fatal-crash report. Handy for troubleshooting issues
+	that don't produce an actual crash.
+--print-version
+	Print the raw DockSTARTer2 version string and exit. Suitable for
+	scripting.
+--print-templates-version
+	Print the raw DockSTARTer-Templates version string and exit. Suitable
+	for scripting.
+-i --install
+	Deprecated, does nothing: the only dependency is docker. Kept so scripts
+	written for DockSTARTer still run.
+--config-pm
+--config-pm-auto
+--config-pm-list
+--config-pm-table
+--config-pm-existing-list
+--config-pm-existing-table
+	Deprecated, do nothing: package manager configuration is no longer
+	needed. Kept so scripts written for DockSTARTer still run.
+
+Menu Commands:
+
+--edit-global
+	Open the global environment variables editor (root session).
+--start-edit-global
+	Open the global environment variables editor (restore nav stack).
+--edit-app <app>
+	Open the environment variables editor for the specified app (root
+	session).
+--start-edit-app <app>
+	Open the environment variables editor for the specified app (restore nav
+	stack).
+-M --menu
+	Start the menu system. This is the same as typing 'ds2'.
+-M --menu < page >
+	Load the page as the root (no Back button, Exit goes to shell).
+-M --menu < start-page >
+	Load the page with full navigation history (Back returns to parent).
+	Pages: main | config | options | server
+	       appearance (also: display | theme | options-display |
+	       options-theme)
+	       app-select (also: select | config-app-select)
+-S --select
+	Load the Application Selection page in the menu.
